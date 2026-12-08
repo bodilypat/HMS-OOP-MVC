@@ -17,9 +17,7 @@
 "use strict";
 
 
-/* =========================================================
-   DASHBOARD CONFIGURATION
-========================================================= */
+/* DASHBOARD CONFIGURATION*/
 
 const DASHBOARD_CONFIG = {
     REFRESH_INTERVAL: 5 * 60 * 1000,
@@ -48,9 +46,7 @@ const DASHBOARD_CONFIG = {
 };
 
 
-/* =========================================================
-   DASHBOARD STATE
-========================================================= */
+/* DASHBOARD STATE */
 
 const dashboardState = {
     stats: null,
@@ -64,9 +60,7 @@ const dashboardState = {
 };
 
 
-/* =========================================================
-   INITIALIZATION
-========================================================= */
+/* INITIALIZATION */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -95,9 +89,7 @@ async function initializeDashboard() {
 }
 
 
-/* =========================================================
-   DASHBOARD EVENTS
-========================================================= */
+/* DASHBOARD EVENTS */
 
 function initializeDashboardEvents() {
 
@@ -119,9 +111,7 @@ function initializeDashboardEvents() {
 }
 
 
-/* =========================================================
-   LOAD COMPLETE DASHBOARD
-========================================================= */
+/* LOAD COMPLETE DASHBOARD */
 
 async function loadDashboard() {
 
@@ -201,9 +191,7 @@ async function loadDashboard() {
 }
 
 
-/* =========================================================
-   REFRESH DASHBOARD
-========================================================= */
+/* REFRESH DASHBOARD */
 
 async function refreshDashboard() {
 
@@ -238,9 +226,7 @@ async function refreshDashboard() {
 }
 
 
-/* =========================================================
-   UPDATE DASHBOARD
-========================================================= */
+/* UPDATE DASHBOARD */
 
 function updateDashboard() {
 
@@ -260,9 +246,7 @@ function updateDashboard() {
 }
 
 
-/* =========================================================
-   DATA HELPERS
-========================================================= */
+/* DATA HELPERS */
 
 function extractData(response) {
 
@@ -304,10 +288,7 @@ function extractList(response) {
 }
 
 
-/* =========================================================
-   STATISTICS
-========================================================= */
-
+/* STATISTICS */
 function updateStatistics() {
 
     const stats =
@@ -396,9 +377,7 @@ function updateStatistics() {
 }
 
 
-/* =========================================================
-   RECENT BOOKINGS
-========================================================= */
+/* RECENT BOOKINGS */
 
 function updateRecentBookings() {
 
@@ -513,9 +492,7 @@ function createBookingRow(booking) {
 }
 
 
-/* =========================================================
-   RECENT PAYMENTS
-========================================================= */
+/* RECENT PAYMENTS */
 
 function updateRecentPayments() {
 
@@ -621,9 +598,7 @@ function createPaymentRow(payment) {
 }
 
 
-/* =========================================================
-   OCCUPANCY
-========================================================= */
+/* OCCUPANCY */
 
 function updateOccupancy() {
 
@@ -649,9 +624,7 @@ function updateOccupancy() {
 }
 
 
-/* =========================================================
-   REVENUE
-========================================================= */
+/* REVENUE */
 
 function updateRevenue() {
 
@@ -677,9 +650,7 @@ function updateRevenue() {
 }
 
 
-/* =========================================================
-   CHARTS
-========================================================= */
+/* CHARTS */
 
 function updateCharts() {
 
@@ -738,11 +709,7 @@ function updateRevenueChart() {
      */
 }
 
-
-/* =========================================================
-   AUTO REFRESH
-========================================================= */
-
+/* AUTO REFRESH */
 function startDashboardAutoRefresh() {
 
     setInterval(
@@ -770,9 +737,7 @@ function startDashboardAutoRefresh() {
 }
 
 
-/* =========================================================
-   LOADING STATE
-========================================================= */
+/* LOADING STATE */
 
 function showDashboardLoading() {
 
@@ -816,9 +781,7 @@ function hideDashboardLoading() {
 }
 
 
-/* =========================================================
-   ERROR STATE
-========================================================= */
+/* ERROR STATE */
 
 function showDashboardError(error) {
 
@@ -841,9 +804,7 @@ function showDashboardError(error) {
 }
 
 
-/* =========================================================
-   LAST UPDATED
-========================================================= */
+/* LAST UPDATED */
 
 function updateLastUpdated() {
 
@@ -872,9 +833,7 @@ function updateLastUpdated() {
 }
 
 
-/* =========================================================
-   DOM HELPERS
-========================================================= */
+/* DOM HELPERS */
 
 function setText(selector, value) {
 
@@ -921,9 +880,7 @@ function setPercentage(selector, value) {
 }
 
 
-/* =========================================================
-   FORMATTING
-========================================================= */
+/* FORMATTING */
 
 function formatDashboardCurrency(value) {
 
@@ -1000,9 +957,7 @@ function formatPaymentMethod(method) {
 }
 
 
-/* =========================================================
-   HTML ESCAPING
-========================================================= */
+/* HTML ESCAPING */
 
 function escapeHtml(value) {
 
@@ -1019,9 +974,7 @@ function escapeHtml(value) {
 }
 
 
-/* =========================================================
-   PUBLIC DASHBOARD API
-========================================================= */
+/* PUBLIC DASHBOARD API */
 
 window.HotelDashboard = {
 
