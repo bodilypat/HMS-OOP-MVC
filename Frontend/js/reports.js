@@ -20,9 +20,7 @@
 "use strict";
 
 
-/* =========================================================
-   REPORT CONFIGURATION
-========================================================= */
+/* REPORT CONFIGURATION */
 
 const REPORT_CONFIG = {
 
@@ -134,10 +132,7 @@ const REPORT_CONFIG = {
 };
 
 
-/* =========================================================
-   REPORT STATE
-========================================================= */
-
+/* REPORT STATE */
 const reportState = {
 
     currentReport:
@@ -166,11 +161,7 @@ const reportState = {
 
 };
 
-
-/* =========================================================
-   INITIALIZATION
-========================================================= */
-
+/* INITIALIZATION */
 document.addEventListener(
     "DOMContentLoaded",
     () => {
@@ -226,9 +217,7 @@ async function initializeReports() {
 }
 
 
-/* =========================================================
-   EVENT HANDLERS
-========================================================= */
+/* EVENT HANDLERS */
 
 function initializeReportEvents() {
 
@@ -334,9 +323,7 @@ function initializeReportEvents() {
 }
 
 
-/* =========================================================
-   DATE RANGE
-========================================================= */
+/* DATE RANGE */
 
 function initializeDateRange() {
 
@@ -552,9 +539,7 @@ function handleDateRangeChange(
 }
 
 
-/* =========================================================
-   GENERATE REPORT
-========================================================= */
+/* GENERATE REPORT */
 
 async function generateReport(
     event = null
@@ -698,9 +683,7 @@ async function generateReport(
 }
 
 
-/* =========================================================
-   FETCH REPORT
-========================================================= */
+/* FETCH REPORT */
 
 async function fetchReport(
     type,
@@ -888,9 +871,7 @@ async function fetchReport(
 }
 
 
-/* =========================================================
-   NORMALIZE REPORT RESPONSE
-========================================================= */
+/* NORMALIZE REPORT RESPONSE */
 
 function normalizeReportResponse(
     response,
@@ -981,9 +962,7 @@ function normalizeReportResponse(
 }
 
 
-/* =========================================================
-   BUILD SUMMARY
-========================================================= */
+/* BUILD SUMMARY */
 
 function buildSummaryFromData(
     data,
@@ -1057,9 +1036,7 @@ function buildSummaryFromData(
 }
 
 
-/* =========================================================
-   REVENUE SUMMARY
-========================================================= */
+/* REVENUE SUMMARY */
 
 function buildRevenueSummary(
     data
@@ -1097,9 +1074,7 @@ function buildRevenueSummary(
 }
 
 
-/* =========================================================
-   OCCUPANCY SUMMARY
-========================================================= */
+/* OCCUPANCY SUMMARY */
 
 function buildOccupancySummary(
     data
@@ -1180,9 +1155,7 @@ function buildOccupancySummary(
 }
 
 
-/* =========================================================
-   BOOKING SUMMARY
-========================================================= */
+/* BOOKING SUMMARY */
 
 function buildBookingSummary(
     data
@@ -1244,9 +1217,7 @@ function buildBookingSummary(
 }
 
 
-/* =========================================================
-   PAYMENT SUMMARY
-========================================================= */
+/* PAYMENT SUMMARY */
 
 function buildPaymentSummary(
     data
@@ -1313,10 +1284,7 @@ function buildPaymentSummary(
 }
 
 
-/* =========================================================
-   ROOM SUMMARY
-========================================================= */
-
+/* ROOM SUMMARY */
 function buildRoomSummary(
     data
 ) {
@@ -1371,10 +1339,7 @@ function buildRoomSummary(
 }
 
 
-/* =========================================================
-   GUEST SUMMARY
-========================================================= */
-
+/* GUEST SUMMARY */
 function buildGuestSummary(
     data
 ) {
@@ -1389,9 +1354,7 @@ function buildGuestSummary(
 }
 
 
-/* =========================================================
-   STAFF SUMMARY
-========================================================= */
+/* STAFF SUMMARY */
 
 function buildStaffSummary(
     data
@@ -1423,10 +1386,7 @@ function buildStaffSummary(
 }
 
 
-/* =========================================================
-   REPORT HEADER
-========================================================= */
-
+/* REPORT HEADER */
 function updateReportHeader() {
 
     const title =
@@ -1560,9 +1520,7 @@ function updateReportHeader() {
 }
 
 
-/* =========================================================
-   REPORT SUMMARY CARDS
-========================================================= */
+/* REPORT SUMMARY CARDS */
 
 function renderReportSummary() {
 
@@ -2107,9 +2065,7 @@ function updateIndividualSummaryElements(
 }
 
 
-/* =========================================================
-   REPORT TABLE
-========================================================= */
+/* REPORT TABLE */
 
 function renderReportTable() {
 
@@ -2212,9 +2168,7 @@ function renderReportTable() {
 }
 
 
-/* =========================================================
-   REPORT COLUMNS
-========================================================= */
+/* REPORT COLUMNS */
 
 function getReportColumns(
     type,
@@ -2720,9 +2674,7 @@ function getReportColumns(
 }
 
 
-/* =========================================================
-   CREATE TABLE ROW
-========================================================= */
+/* CREATE TABLE ROW */
 
 function createReportRow(
     row,
@@ -2794,9 +2746,7 @@ function createReportRow(
 }
 
 
-/* =========================================================
-   INFER TABLE COLUMNS
-========================================================= */
+/* INFER TABLE COLUMNS */
 
 function inferColumns(
     data
@@ -2847,9 +2797,7 @@ function inferColumns(
 }
 
 
-/* =========================================================
-   CHART RENDERING
-========================================================= */
+/* CHART RENDERING */
 
 function renderReportChart() {
 
@@ -2892,9 +2840,7 @@ function renderReportChart() {
 }
 
 
-/* =========================================================
-   CHART.JS
-========================================================= */
+/* CHART.JS */
 
 function renderChartJS(
     canvas
@@ -2975,9 +2921,7 @@ function renderChartJS(
 }
 
 
-/* =========================================================
-   BUILD CHART DATA
-========================================================= */
+/* BUILD CHART DATA */
 
 function buildChartData() {
 
@@ -3240,9 +3184,7 @@ function buildChartData() {
 }
 
 
-/* =========================================================
-   SIMPLE CHART FALLBACK
-========================================================= */
+/* SIMPLE CHART FALLBACK */
 
 function renderSimpleChart(
     canvas
@@ -3362,9 +3304,7 @@ function renderSimpleChart(
 }
 
 
-/* =========================================================
-   CSV EXPORT
-========================================================= */
+/* CSV EXPORT */
 
 function exportReportCSV(
     event = null
@@ -3491,9 +3431,7 @@ function exportReportCSV(
 }
 
 
-/* =========================================================
-   PRINT REPORT
-========================================================= */
+/* PRINT REPORT */
 
 function printReport(
     event = null
@@ -3523,9 +3461,7 @@ function printReport(
 }
 
 
-/* =========================================================
-   RESET FILTERS
-========================================================= */
+/* RESET FILTERS */
 
 function resetReportFilters(
     event = null
@@ -3593,9 +3529,7 @@ function resetReportFilters(
 }
 
 
-/* =========================================================
-   REPORT TYPE
-========================================================= */
+/* REPORT TYPE */
 
 function getSelectedReportType() {
 
@@ -3627,9 +3561,7 @@ function updateReportLabels() {
 }
 
 
-/* =========================================================
-   DATE VALIDATION
-========================================================= */
+/* DATE VALIDATION */
 
 function getSelectedDates() {
 
@@ -3743,9 +3675,7 @@ function getSelectedDates() {
 }
 
 
-/* =========================================================
-   REPORT UI STATE
-========================================================= */
+/* REPORT UI STATE */
 
 function showReportLoading() {
 
@@ -3941,9 +3871,7 @@ function disableReportActions(
 }
 
 
-/* =========================================================
-   GENERAL HELPERS
-========================================================= */
+/* GENERAL HELPERS */
 
 function getRowValue(
     row,
@@ -4453,11 +4381,7 @@ function getErrorMessage(
 
 }
 
-
-/* =========================================================
-   PUBLIC REPORT API
-========================================================= */
-
+/* PUBLIC REPORT API */
 window.HotelReports = {
 
     generate:
