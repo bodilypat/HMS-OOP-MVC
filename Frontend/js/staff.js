@@ -19,10 +19,7 @@
 
 "use strict";
 
-
-/* =========================================================
-   STAFF CONFIGURATION
-========================================================= */
+/* STAFF CONFIGURATION */
 
 const STAFF_CONFIG = {
 
@@ -147,9 +144,7 @@ const STAFF_CONFIG = {
 };
 
 
-/* =========================================================
-   STAFF STATE
-========================================================= */
+/* STAFF STATE */
 
 const staffState = {
 
@@ -166,9 +161,7 @@ const staffState = {
 };
 
 
-/* =========================================================
-   INITIALIZATION
-========================================================= */
+/* INITIALIZATION */
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -199,9 +192,7 @@ async function initializeStaff() {
 }
 
 
-/* =========================================================
-   EVENT HANDLERS
-========================================================= */
+/* EVENT HANDLERS */
 
 function initializeStaffEvents() {
 
@@ -293,9 +284,7 @@ function initializeStaffEvents() {
 }
 
 
-/* =========================================================
-   LOAD STAFF
-========================================================= */
+/* LOAD STAFF */
 
 async function loadStaff(
     filters = {}
@@ -376,9 +365,7 @@ async function loadStaff(
 }
 
 
-/* =========================================================
-   EXTRACT STAFF LIST
-========================================================= */
+/* EXTRACT STAFF LIST */
 
 function extractStaffList(
     response
@@ -430,10 +417,7 @@ function extractStaffList(
 }
 
 
-/* =========================================================
-   RENDER STAFF
-========================================================= */
-
+/* RENDER STAFF */
 function renderStaff() {
 
     renderStaffCards();
@@ -442,11 +426,7 @@ function renderStaff() {
 
 }
 
-
-/* =========================================================
-   STAFF CARDS
-========================================================= */
-
+/* STAFF CARDS */
 function renderStaffCards() {
 
     const container =
@@ -499,50 +479,34 @@ function renderStaffCards() {
 }
 
 
-/* =========================================================
-   STAFF CARD
-========================================================= */
-
+/* STAFF CARD */
 function createStaffCard(
     staff
 ) {
-
     const id =
         getStaffId(
             staff
         );
-
-
     const name =
         getStaffName(
             staff
         );
-
-
     const role =
         getStaffRole(
             staff
         );
-
-
     const status =
         getStaffStatus(
             staff
         );
-
-
     const department =
         getStaffDepartment(
             staff
         );
-
-
     const avatar =
         getStaffAvatar(
             staff
         );
-
-
     return `
         <article
             class="staff-card"
@@ -604,7 +568,6 @@ function createStaffCard(
 
             </div>
 
-
             <div class="staff-card-body">
 
                 <p>
@@ -619,7 +582,6 @@ function createStaffCard(
                     )}
                 </p>
 
-
                 <p>
                     <strong>
                         Email:
@@ -632,7 +594,6 @@ function createStaffCard(
                     )}
                 </p>
 
-
                 <p>
                     <strong>
                         Phone:
@@ -644,7 +605,6 @@ function createStaffCard(
                         ) || "-"
                     )}
                 </p>
-
 
                 ${
                     getStaffHireDate(staff)
@@ -668,7 +628,6 @@ function createStaffCard(
 
             </div>
 
-
             <div class="staff-card-actions">
 
                 <button
@@ -680,7 +639,6 @@ function createStaffCard(
                     View
                 </button>
 
-
                 <button
                     type="button"
                     class="btn btn-secondary"
@@ -689,7 +647,6 @@ function createStaffCard(
                 >
                     Edit
                 </button>
-
 
                 ${
                     status === "active"
@@ -722,33 +679,20 @@ function createStaffCard(
 
 }
 
-
-/* =========================================================
-   STAFF TABLE
-========================================================= */
-
+/* STAFF TABLE */
 function renderStaffTable() {
-
     const tbody =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffTableBody
         );
-
-
     if (!tbody) {
         return;
     }
-
-
     const staff =
         staffState.filteredStaff;
-
-
     if (!staff.length) {
-
         tbody.innerHTML = `
             <tr>
-
                 <td
                     colspan="9"
                     class="empty-state"
@@ -758,11 +702,8 @@ function renderStaffTable() {
 
             </tr>
         `;
-
         return;
-
     }
-
 
     tbody.innerHTML =
         staff
@@ -776,11 +717,7 @@ function renderStaffTable() {
 
 }
 
-
-/* =========================================================
-   STAFF TABLE ROW
-========================================================= */
-
+/* STAFF TABLE ROW */
 function createStaffTableRow(
     staff
 ) {
@@ -790,12 +727,10 @@ function createStaffTableRow(
             staff
         );
 
-
     const status =
         getStaffStatus(
             staff
         );
-
 
     return `
         <tr
@@ -803,11 +738,8 @@ function createStaffTableRow(
         >
 
             <td>
-
                 <div class="staff-table-user">
-
                     <div class="staff-avatar small">
-
                         <span>
                             ${escapeHtml(
                                 getInitials(
@@ -817,12 +749,9 @@ function createStaffTableRow(
                                 )
                             )}
                         </span>
-
                     </div>
 
-
                     <div>
-
                         <strong>
                             ${escapeHtml(
                                 getStaffName(
@@ -853,7 +782,6 @@ function createStaffTableRow(
 
             </td>
 
-
             <td>
                 ${escapeHtml(
                     getStaffEmail(
@@ -862,7 +790,6 @@ function createStaffTableRow(
                 )}
             </td>
 
-
             <td>
                 ${escapeHtml(
                     getStaffPhone(
@@ -870,7 +797,6 @@ function createStaffTableRow(
                     ) || "-"
                 )}
             </td>
-
 
             <td>
                 ${escapeHtml(
@@ -882,7 +808,6 @@ function createStaffTableRow(
                 )}
             </td>
 
-
             <td>
                 ${escapeHtml(
                     formatDepartment(
@@ -892,7 +817,6 @@ function createStaffTableRow(
                     )
                 )}
             </td>
-
 
             <td>
                 ${escapeHtml(
@@ -904,9 +828,7 @@ function createStaffTableRow(
                 )}
             </td>
 
-
             <td>
-
                 <span
                     class="status status-${escapeHtml(status)}"
                 >
@@ -916,12 +838,9 @@ function createStaffTableRow(
                         )
                     )}
                 </span>
-
             </td>
 
-
             <td>
-
                 <button
                     type="button"
                     class="btn btn-sm"
@@ -931,7 +850,6 @@ function createStaffTableRow(
                     View
                 </button>
 
-
                 <button
                     type="button"
                     class="btn btn-sm"
@@ -940,7 +858,6 @@ function createStaffTableRow(
                 >
                     Edit
                 </button>
-
 
                 ${
                     status === "active"
@@ -966,7 +883,6 @@ function createStaffTableRow(
                         `
                 }
 
-
                 <button
                     type="button"
                     class="btn btn-sm btn-danger"
@@ -983,23 +899,16 @@ function createStaffTableRow(
 
 }
 
-
-/* =========================================================
-   SEARCH AND FILTER
-========================================================= */
+/* SEARCH AND FILTER */
 
 function debounceStaffSearch() {
-
     let timeout;
-
 
     return () => {
 
         clearTimeout(
             timeout
         );
-
-
         timeout =
             setTimeout(
                 filterStaff,
@@ -1010,7 +919,6 @@ function debounceStaffSearch() {
 
 }
 
-
 function filterStaff() {
 
     const search =
@@ -1020,14 +928,12 @@ function filterStaff() {
             ?.trim()
             .toLowerCase() || "";
 
-
     const status =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.statusFilter
         )?.value
             ?.trim()
             .toLowerCase() || "";
-
 
     const role =
         document.querySelector(
@@ -1036,7 +942,6 @@ function filterStaff() {
             ?.trim()
             .toLowerCase() || "";
 
-
     const department =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.departmentFilter
@@ -1044,52 +949,43 @@ function filterStaff() {
             ?.trim()
             .toLowerCase() || "";
 
-
     staffState.filteredStaff =
         staffState.staff.filter(
             member => {
-
                 const name =
                     getStaffName(
                         member
                     ).toLowerCase();
-
 
                 const email =
                     getStaffEmail(
                         member
                     ).toLowerCase();
 
-
                 const phone =
                     getStaffPhone(
                         member
                     ).toLowerCase();
-
 
                 const username =
                     getStaffUsername(
                         member
                     ).toLowerCase();
 
-
                 const memberRole =
                     getStaffRole(
                         member
                     ).toLowerCase();
-
 
                 const memberDepartment =
                     getStaffDepartment(
                         member
                     ).toLowerCase();
 
-
                 const memberStatus =
                     getStaffStatus(
                         member
                     ).toLowerCase();
-
 
                 const matchesSearch =
                     !search ||
@@ -1098,21 +994,17 @@ function filterStaff() {
                     phone.includes(search) ||
                     username.includes(search);
 
-
                 const matchesStatus =
                     !status ||
                     memberStatus === status;
-
 
                 const matchesRole =
                     !role ||
                     memberRole === role;
 
-
                 const matchesDepartment =
                     !department ||
                     memberDepartment === department;
-
 
                 return (
                     matchesSearch &&
@@ -1124,16 +1016,11 @@ function filterStaff() {
             }
         );
 
-
     renderStaff();
 
 }
 
-
-/* =========================================================
-   GET STAFF
-========================================================= */
-
+/* GET STAFF */
 async function getStaff(
     staffId
 ) {
@@ -1145,7 +1032,6 @@ async function getStaff(
         );
 
     }
-
 
     try {
 
@@ -1159,20 +1045,16 @@ async function getStaff(
                     staffId
                 );
 
-
             const member =
                 response?.data ??
                 response;
 
-
             staffState.selectedStaff =
                 member;
-
 
             return member;
 
         }
-
 
         /*
          * Fallback to the locally loaded staff list.
@@ -1188,7 +1070,6 @@ async function getStaff(
                     String(staffId)
             );
 
-
         if (!member) {
 
             throw new Error(
@@ -1196,7 +1077,6 @@ async function getStaff(
             );
 
         }
-
 
         staffState.selectedStaff =
             member;
@@ -1211,36 +1091,26 @@ async function getStaff(
             error
         );
 
-
         throw error;
-
     }
 
 }
 
 
-/* =========================================================
-   CREATE STAFF
-========================================================= */
-
+/* CREATE STAFF */
 async function createStaff(
     data
 ) {
-
     const validation =
         validateStaffData(
             data
         );
 
-
     if (!validation.valid) {
-
         throw new Error(
             validation.message
         );
-
     }
-
 
     try {
 
@@ -1252,9 +1122,7 @@ async function createStaff(
             throw new Error(
                 "HotelAPI.createStaff() is not available."
             );
-
         }
-
 
         const response =
             await HotelAPI.createStaff(
@@ -1263,14 +1131,11 @@ async function createStaff(
                 )
             );
 
-
         showStaffSuccess(
             "Staff member created successfully."
         );
 
-
         await loadStaff();
-
 
         return response;
 
@@ -1281,11 +1146,9 @@ async function createStaff(
             error
         );
 
-
         showStaffError(
             error
         );
-
 
         throw error;
 
@@ -1293,11 +1156,7 @@ async function createStaff(
 
 }
 
-
-/* =========================================================
-   UPDATE STAFF
-========================================================= */
-
+/* UPDATE STAFF */
 async function updateStaff(
     staffId,
     data
@@ -1311,13 +1170,11 @@ async function updateStaff(
 
     }
 
-
     const validation =
         validateStaffData(
             data,
             true
         );
-
 
     if (!validation.valid) {
 
@@ -1326,7 +1183,6 @@ async function updateStaff(
         );
 
     }
-
 
     try {
 
@@ -1341,7 +1197,6 @@ async function updateStaff(
 
         }
 
-
         const response =
             await HotelAPI.updateStaff(
                 staffId,
@@ -1351,15 +1206,11 @@ async function updateStaff(
                 )
             );
 
-
         showStaffSuccess(
             "Staff member updated successfully."
         );
 
-
         await loadStaff();
-
-
         return response;
 
     } catch (error) {
@@ -1369,11 +1220,9 @@ async function updateStaff(
             error
         );
 
-
         showStaffError(
             error
         );
-
 
         throw error;
 
@@ -1381,11 +1230,7 @@ async function updateStaff(
 
 }
 
-
-/* =========================================================
-   DELETE STAFF
-========================================================= */
-
+/* DELETE STAFF */
 async function deleteStaff(
     staffId
 ) {
@@ -1398,12 +1243,10 @@ async function deleteStaff(
 
     }
 
-
     const member =
         await getStaff(
             staffId
         );
-
 
     const confirmed =
         window.confirm(
@@ -1412,13 +1255,11 @@ async function deleteStaff(
             )}? This action cannot be easily undone.`
         );
 
-
     if (!confirmed) {
 
         return null;
 
     }
-
 
     try {
 
@@ -1437,21 +1278,16 @@ async function deleteStaff(
 
         }
 
-
         const response =
             await HotelAPI.deleteStaff(
                 staffId
             );
 
-
         showStaffSuccess(
             "Staff member deleted successfully."
         );
 
-
         await loadStaff();
-
-
         return response;
 
     } catch (error) {
@@ -1461,11 +1297,9 @@ async function deleteStaff(
             error
         );
 
-
         showStaffError(
             error
         );
-
 
         throw error;
 
@@ -1473,15 +1307,11 @@ async function deleteStaff(
 
 }
 
-
-/* =========================================================
-   ACTIVATE STAFF
-========================================================= */
+/* ACTIVATE STAFF */
 
 async function activateStaff(
     staffId
 ) {
-
     return updateStaffStatus(
         staffId,
         "active"
@@ -1489,11 +1319,7 @@ async function activateStaff(
 
 }
 
-
-/* =========================================================
-   DEACTIVATE STAFF
-========================================================= */
-
+/* DEACTIVATE STAFF */
 async function deactivateStaff(
     staffId
 ) {
@@ -1503,7 +1329,6 @@ async function deactivateStaff(
             staffId
         );
 
-
     const confirmed =
         window.confirm(
             `Deactivate ${getStaffName(
@@ -1511,42 +1336,30 @@ async function deactivateStaff(
             )}?`
         );
 
-
     if (!confirmed) {
 
         return null;
 
     }
 
-
     return updateStaffStatus(
         staffId,
         "inactive"
     );
-
 }
 
-
-/* =========================================================
-   SUSPEND STAFF
-========================================================= */
+/* SUSPEND STAFF */
 
 async function suspendStaff(
     staffId
 ) {
-
     return updateStaffStatus(
         staffId,
         "suspended"
     );
-
 }
 
-
-/* =========================================================
-   UPDATE STAFF STATUS
-========================================================= */
-
+/* UPDATE STAFF STATUS */
 async function updateStaffStatus(
     staffId,
     status
@@ -1560,38 +1373,27 @@ async function updateStaffStatus(
 
     }
 
-
     if (
         !STAFF_CONFIG.STATUSES.includes(
             status
         )
     ) {
-
         throw new Error(
             "Invalid staff status."
         );
-
     }
-
-
     try {
-
         let response;
-
-
         if (
             typeof HotelAPI.updateStaffStatus ===
             "function"
         ) {
-
             response =
                 await HotelAPI.updateStaffStatus(
                     staffId,
                     status
                 );
-
         } else {
-
             response =
                 await HotelAPI.updateStaff(
                     staffId,
@@ -1599,49 +1401,29 @@ async function updateStaffStatus(
                         status
                     }
                 );
-
         }
-
-
         showStaffSuccess(
             `Staff member ${formatStatus(status).toLowerCase()}.`
         );
-
-
         await loadStaff();
-
-
         return response;
-
     } catch (error) {
-
         console.error(
             "Failed to update staff status:",
             error
         );
-
-
         showStaffError(
             error
         );
-
-
         throw error;
-
     }
-
 }
 
-
-/* =========================================================
-   CHANGE ROLE
-========================================================= */
-
+/* CHANGE ROLE */
 async function changeStaffRole(
     staffId,
     role
 ) {
-
     if (!staffId) {
 
         throw new Error(
@@ -1649,7 +1431,6 @@ async function changeStaffRole(
         );
 
     }
-
 
     if (
         !STAFF_CONFIG.ROLES.includes(
@@ -1663,9 +1444,7 @@ async function changeStaffRole(
 
     }
 
-
     try {
-
         const response =
             await HotelAPI.updateStaff(
                 staffId,
@@ -1674,46 +1453,31 @@ async function changeStaffRole(
                 }
             );
 
-
         showStaffSuccess(
             "Staff role updated successfully."
         );
 
-
         await loadStaff();
-
-
         return response;
 
     } catch (error) {
-
         console.error(
             "Failed to change staff role:",
             error
         );
-
-
         showStaffError(
             error
         );
-
-
         throw error;
-
     }
-
 }
 
 
-/* =========================================================
-   CHANGE DEPARTMENT
-========================================================= */
-
+/* CHANGE DEPARTMENT */
 async function changeStaffDepartment(
     staffId,
     department
 ) {
-
     if (!staffId) {
 
         throw new Error(
@@ -1721,23 +1485,16 @@ async function changeStaffDepartment(
         );
 
     }
-
-
     if (
         !STAFF_CONFIG.DEPARTMENTS.includes(
             department
         )
     ) {
-
         throw new Error(
             "Invalid department."
         );
-
     }
-
-
     try {
-
         const response =
             await HotelAPI.updateStaff(
                 staffId,
@@ -1745,16 +1502,11 @@ async function changeStaffDepartment(
                     department
                 }
             );
-
-
         showStaffSuccess(
             "Staff department updated successfully."
         );
 
-
         await loadStaff();
-
-
         return response;
 
     } catch (error) {
@@ -1764,48 +1516,33 @@ async function changeStaffDepartment(
             error
         );
 
-
         showStaffError(
             error
         );
-
-
         throw error;
-
     }
-
 }
 
-
-/* =========================================================
-   STAFF FORM
-========================================================= */
-
+/* STAFF FORM */
 function openStaffForm(
     member = null
 ) {
-
     const form =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffForm
         );
 
-
     if (!form) {
         return;
     }
 
-
     staffState.selectedStaff =
         member;
-
 
     staffState.editing =
         Boolean(member);
 
-
     form.reset();
-
 
     setField(
         STAFF_CONFIG.SELECTORS.staffId,
@@ -1814,14 +1551,12 @@ function openStaffForm(
         )
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.firstName,
         member?.first_name ||
         member?.firstName ||
         ""
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.lastName,
@@ -1830,14 +1565,12 @@ function openStaffForm(
         ""
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.email,
         getStaffEmail(
             member
         )
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.phone,
@@ -1846,14 +1579,12 @@ function openStaffForm(
         )
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.role,
         getStaffRole(
             member
         ) || "staff"
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.department,
@@ -1862,14 +1593,12 @@ function openStaffForm(
         )
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.status,
         getStaffStatus(
             member
         ) || "active"
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.hireDate,
@@ -1878,20 +1607,17 @@ function openStaffForm(
         )
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.address,
         member?.address ||
         ""
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.salary,
         member?.salary ||
         ""
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.username,
@@ -1900,12 +1626,10 @@ function openStaffForm(
         )
     );
 
-
     setField(
         STAFF_CONFIG.SELECTORS.password,
         ""
     );
-
 
     setField(
         STAFF_CONFIG.SELECTORS.notes,
@@ -1913,81 +1637,57 @@ function openStaffForm(
         ""
     );
 
-
     updateStaffFormTitle();
-
 
     if (window.HotelApp) {
 
         HotelApp.openModal(
             "staffModal"
         );
-
     }
-
 }
 
 
-/* =========================================================
-   EDIT STAFF
-========================================================= */
-
+/* EDIT STAFF= */
 async function editStaff(
     staffId
 ) {
-
     try {
-
         const member =
             await getStaff(
                 staffId
             );
-
-
         openStaffForm(
             member
         );
-
     } catch (error) {
-
         showStaffError(
             error
         );
-
     }
-
 }
 
 
-/* =========================================================
-   STAFF FORM DATA
-========================================================= */
-
+/* STAFF FORM DATA */
 function getStaffFormData(
     form
 ) {
-
     const formData =
         new FormData(
             form
         );
-
-
     const data = {
-
         id:
             formData.get("id") ||
             formData.get("staff_id") ||
             "",
-
-
+            
         first_name:
             String(
                 formData.get(
                     "first_name"
                 ) || ""
             ).trim(),
-
 
         last_name:
             String(
@@ -1996,14 +1696,12 @@ function getStaffFormData(
                 ) || ""
             ).trim(),
 
-
         email:
             String(
                 formData.get(
                     "email"
                 ) || ""
             ).trim(),
-
 
         phone:
             String(
@@ -2012,14 +1710,12 @@ function getStaffFormData(
                 ) || ""
             ).trim(),
 
-
         role:
             String(
                 formData.get(
                     "role"
                 ) || "staff"
             ).trim(),
-
 
         department:
             String(
@@ -2028,14 +1724,12 @@ function getStaffFormData(
                 ) || ""
             ).trim(),
 
-
         status:
             String(
                 formData.get(
                     "status"
                 ) || "active"
             ).trim(),
-
 
         hire_date:
             String(
@@ -2044,14 +1738,12 @@ function getStaffFormData(
                 ) || ""
             ).trim(),
 
-
         address:
             String(
                 formData.get(
                     "address"
                 ) || ""
             ).trim(),
-
 
         salary:
             formData.get(
@@ -2064,14 +1756,12 @@ function getStaffFormData(
                 )
                 : null,
 
-
         username:
             String(
                 formData.get(
                     "username"
                 ) || ""
             ).trim(),
-
 
         password:
             String(
@@ -2080,42 +1770,29 @@ function getStaffFormData(
                 ) || ""
             ),
 
-
         notes:
             String(
                 formData.get(
                     "notes"
                 ) || ""
             ).trim()
-
     };
-
-
     return data;
-
 }
 
-
-/* =========================================================
-   FORM SUBMIT
-========================================================= */
+/* FORM SUBMIT */
 
 async function handleStaffFormSubmit(
     event
 ) {
-
     event.preventDefault();
-
-
     const form =
         event.currentTarget;
-
 
     const data =
         getStaffFormData(
             form
         );
-
 
     const validation =
         validateStaffData(
@@ -2123,31 +1800,21 @@ async function handleStaffFormSubmit(
             Boolean(data.id)
         );
 
-
     if (!validation.valid) {
-
         showStaffError(
             new Error(
                 validation.message
             )
         );
-
-
         return;
-
     }
 
-
     try {
-
         setStaffFormLoading(
             true
         );
 
-
         let response;
-
-
         if (data.id) {
 
             response =
@@ -2155,7 +1822,6 @@ async function handleStaffFormSubmit(
                     data.id,
                     data
                 );
-
         } else {
 
             response =
@@ -2165,10 +1831,7 @@ async function handleStaffFormSubmit(
 
         }
 
-
         closeStaffForm();
-
-
         return response;
 
     } catch (error) {
@@ -2187,38 +1850,28 @@ async function handleStaffFormSubmit(
         setStaffFormLoading(
             false
         );
-
     }
 
 }
 
-
-/* =========================================================
-   STAFF VALIDATION
-========================================================= */
-
+/* STAFF VALIDATION */
 function validateStaffData(
     data,
     isUpdate = false
 ) {
-
     if (
         !data.first_name
     ) {
-
         return {
             valid: false,
             message:
                 "First name is required."
         };
-
     }
-
 
     if (
         !data.last_name
     ) {
-
         return {
             valid: false,
             message:
@@ -2227,34 +1880,27 @@ function validateStaffData(
 
     }
 
-
     if (
         !data.email
     ) {
-
         return {
             valid: false,
             message:
                 "Email address is required."
         };
-
     }
-
 
     if (
         !isValidEmail(
             data.email
         )
     ) {
-
         return {
             valid: false,
             message:
                 "Please enter a valid email address."
         };
-
     }
-
 
     if (
         data.phone &&
@@ -2262,53 +1908,41 @@ function validateStaffData(
             data.phone
         )
     ) {
-
         return {
             valid: false,
             message:
                 "Please enter a valid phone number."
         };
-
     }
-
 
     if (
         !STAFF_CONFIG.ROLES.includes(
             data.role
         )
     ) {
-
         return {
             valid: false,
             message:
                 "Please select a valid staff role."
         };
-
     }
-
-
     if (
         data.department &&
         !STAFF_CONFIG.DEPARTMENTS.includes(
             data.department
         )
     ) {
-
         return {
             valid: false,
             message:
                 "Please select a valid department."
         };
-
     }
-
-
     if (
         !STAFF_CONFIG.STATUSES.includes(
             data.status
         )
     ) {
-
         return {
             valid: false,
             message:
@@ -2316,8 +1950,6 @@ function validateStaffData(
         };
 
     }
-
-
     if (
         data.salary !== null &&
         data.salary !== undefined &&
@@ -2328,16 +1960,12 @@ function validateStaffData(
             Number(data.salary) < 0
         )
     ) {
-
         return {
             valid: false,
             message:
                 "Salary must be a valid non-negative number."
         };
-
     }
-
-
     /*
      * Password is required when creating a
      * new staff account, if your staff records
@@ -2348,33 +1976,23 @@ function validateStaffData(
         data.password &&
         data.password.length < 6
     ) {
-
         return {
             valid: false,
             message:
                 "Password must contain at least 6 characters."
         };
-
     }
-
-
     return {
         valid: true,
         message: ""
     };
-
 }
 
-
-/* =========================================================
-   SANITIZE STAFF DATA
-========================================================= */
-
+/* SANITIZE STAFF DATA */
 function sanitizeStaffData(
     data,
     isUpdate = false
 ) {
-
     const clean =
         {
             first_name:
@@ -2424,54 +2042,35 @@ function sanitizeStaffData(
         data.password &&
         data.password.trim()
     ) {
-
         clean.password =
             data.password;
-
     }
-
-
     return clean;
-
 }
 
-
-/* =========================================================
-   STAFF DETAILS
-========================================================= */
+/* STAFF DETAILS */
 
 async function viewStaff(
     staffId
 ) {
-
     try {
-
         const member =
             await getStaff(
                 staffId
             );
-
-
         showStaffDetails(
             member
         );
-
-
     } catch (error) {
-
         showStaffError(
             error
         );
-
     }
-
 }
-
 
 function showStaffDetails(
     member
 ) {
-
     const modal =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffDetailsModal
@@ -2490,14 +2089,10 @@ function showStaffDetails(
                     member
                 )
             )}`;
-
         return;
-
     }
 
-
     const values = {
-
         "#detailsStaffName":
             getStaffName(
                 member
@@ -2564,7 +2159,6 @@ function showStaffDetails(
 
     };
 
-
     Object.entries(
         values
     ).forEach(
@@ -2578,7 +2172,6 @@ function showStaffDetails(
         }
     );
 
-
     if (window.HotelApp) {
 
         HotelApp.openModal(
@@ -2589,11 +2182,7 @@ function showStaffDetails(
 
 }
 
-
-/* =========================================================
-   STAFF ACTION HANDLER
-========================================================= */
-
+/* STAFF ACTION HANDLER */
 function handleStaffActions(
     event
 ) {
@@ -2603,103 +2192,71 @@ function handleStaffActions(
             "[data-action]"
         );
 
-
     if (!button) {
         return;
     }
 
-
     const action =
         button.dataset.action;
 
-
     const staffId =
         button.dataset.staffId;
-
 
     if (!staffId) {
         return;
     }
 
-
     switch (action) {
-
         case "view-staff":
-
             viewStaff(
                 staffId
             );
-
             break;
 
-
         case "edit-staff":
-
             editStaff(
                 staffId
             );
-
             break;
 
-
         case "delete-staff":
-
             deleteStaff(
                 staffId
             );
-
             break;
-
 
         case "activate-staff":
 
             activateStaff(
                 staffId
             );
-
             break;
 
-
         case "deactivate-staff":
-
             deactivateStaff(
                 staffId
             );
-
             break;
-
 
         case "suspend-staff":
 
             suspendStaff(
                 staffId
             );
-
             break;
-
 
         default:
-
             break;
-
     }
-
 }
 
-
-/* =========================================================
-   STAFF STATISTICS
-========================================================= */
-
+/* STAFF STATISTICS */
 function updateStaffStatistics() {
-
     const staff =
         staffState.staff;
 
-
     const total =
         staff.length;
-
 
     const active =
         staff.filter(
@@ -2708,7 +2265,6 @@ function updateStaffStatistics() {
                     member
                 ) === "active"
         ).length;
-
 
     const inactive =
         staff.filter(
@@ -2724,7 +2280,6 @@ function updateStaffStatistics() {
                 )
         ).length;
 
-
     const managers =
         staff.filter(
             member =>
@@ -2733,49 +2288,37 @@ function updateStaffStatistics() {
                 ) === "manager"
         ).length;
 
-
     setText(
         STAFF_CONFIG.SELECTORS.totalStaff,
         total
     );
-
 
     setText(
         STAFF_CONFIG.SELECTORS.activeStaff,
         active
     );
 
-
     setText(
         STAFF_CONFIG.SELECTORS.inactiveStaff,
         inactive
     );
 
-
     setText(
         STAFF_CONFIG.SELECTORS.managers,
         managers
     );
-
 }
 
-
-/* =========================================================
-   FORM UI
-========================================================= */
-
+/* FORM UI */
 function updateStaffFormTitle() {
-
     const title =
         document.querySelector(
             "#staffModalTitle"
         );
 
-
     if (!title) {
         return;
     }
-
 
     title.textContent =
         staffState.editing
@@ -2784,31 +2327,24 @@ function updateStaffFormTitle() {
 
 }
 
-
 function setStaffFormLoading(
     loading
 ) {
-
     const button =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.saveButton
         );
 
-
     if (!button) {
         return;
     }
 
-
     if (loading) {
-
         button.disabled =
             true;
 
-
         button.dataset.originalText =
             button.textContent;
-
 
         button.textContent =
             staffState.editing
@@ -2816,10 +2352,8 @@ function setStaffFormLoading(
                 : "Saving...";
 
     } else {
-
         button.disabled =
             false;
-
 
         if (
             button.dataset.originalText
@@ -2828,201 +2362,147 @@ function setStaffFormLoading(
             button.textContent =
                 button.dataset.originalText;
 
-
             delete button.dataset.originalText;
-
         }
-
     }
-
 }
 
-
 function closeStaffForm() {
-
     const form =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffForm
         );
 
-
     if (form) {
-
         form.reset();
-
     }
 
-
-    staffState.selectedStaff =
-        null;
-
+    staffState.selectedStaff = null;
 
     staffState.editing =
         false;
 
-
     if (window.HotelApp) {
-
         HotelApp.closeModal(
             "staffModal"
         );
-
     }
-
 }
 
-
-/* =========================================================
-   STAFF GETTERS
-========================================================= */
-
+/* STAFF GETTERS */
 function getStaffId(
     member
 ) {
-
     return (
         member?.id ??
         member?.staff_id ??
         ""
     );
-
 }
-
 
 function getStaffName(
     member
 ) {
-
     if (!member) {
         return "Unknown Staff";
     }
 
-
     if (member.name) {
-
         return member.name;
-
     }
-
 
     const firstName =
         member.first_name ||
         member.firstName ||
         "";
 
-
     const lastName =
         member.last_name ||
         member.lastName ||
         "";
 
-
     return (
         `${firstName} ${lastName}`.trim() ||
         "Unknown Staff"
     );
-
 }
-
 
 function getStaffEmail(
     member
 ) {
-
     return String(
         member?.email ||
         member?.user?.email ||
         ""
     );
-
 }
-
 
 function getStaffPhone(
     member
 ) {
-
     return String(
         member?.phone ||
         member?.phone_number ||
         member?.user?.phone ||
         ""
     );
-
 }
-
 
 function getStaffRole(
     member
 ) {
-
     return String(
         member?.role ||
         member?.position ||
         member?.user?.role ||
         "staff"
     ).toLowerCase();
-
 }
-
 
 function getStaffDepartment(
     member
 ) {
-
     return String(
         member?.department ||
         member?.department_name ||
         ""
     ).toLowerCase();
-
 }
-
 
 function getStaffStatus(
     member
 ) {
-
     return String(
         member?.status ||
         member?.employment_status ||
         "active"
     ).toLowerCase();
-
 }
-
 
 function getStaffHireDate(
     member
 ) {
-
     return (
         member?.hire_date ||
         member?.hireDate ||
         member?.date_hired ||
         ""
     );
-
 }
-
 
 function getStaffUsername(
     member
 ) {
-
     return String(
         member?.username ||
         member?.user?.username ||
         ""
     );
-
 }
-
 
 function getStaffAvatar(
     member
 ) {
-
     return (
         member?.avatar ||
         member?.profile_image ||
@@ -3030,22 +2510,15 @@ function getStaffAvatar(
         member?.user?.avatar ||
         ""
     );
-
 }
 
-
-/* =========================================================
-   FORMATTING
-========================================================= */
-
+/* FORMATTING */
 function formatRole(
     role
 ) {
-
     if (!role) {
         return "-";
     }
-
 
     return String(role)
         .replace(
@@ -3057,18 +2530,14 @@ function formatRole(
             character =>
                 character.toUpperCase()
         );
-
 }
-
 
 function formatDepartment(
     department
 ) {
-
     if (!department) {
         return "-";
     }
-
 
     return String(department)
         .replace(
@@ -3080,18 +2549,14 @@ function formatDepartment(
             character =>
                 character.toUpperCase()
         );
-
 }
-
 
 function formatStatus(
     status
 ) {
-
     if (!status) {
         return "Unknown";
     }
-
 
     return String(status)
         .replace(
@@ -3103,19 +2568,14 @@ function formatStatus(
             character =>
                 character.toUpperCase()
         );
-
 }
-
 
 function getInitials(
     name
 ) {
-
     if (!name) {
         return "ST";
     }
-
-
     return name
         .split(/\s+/)
         .filter(Boolean)
@@ -3127,35 +2587,25 @@ function getInitials(
                     .toUpperCase()
         )
         .join("");
-
 }
-
 
 function formatDate(
     value
 ) {
-
     if (!value) {
         return "-";
     }
-
-
     const date =
         new Date(
             value
         );
-
-
     if (
         Number.isNaN(
             date.getTime()
         )
     ) {
-
         return String(value);
-
     }
-
 
     return new Intl.DateTimeFormat(
         undefined,
@@ -3165,18 +2615,13 @@ function formatDate(
             day: "numeric"
         }
     ).format(date);
-
 }
-
 
 function formatCurrency(
     value
 ) {
-
     const amount =
         Number(value) || 0;
-
-
     return new Intl.NumberFormat(
         undefined,
         {
@@ -3184,30 +2629,21 @@ function formatCurrency(
             currency: "USD"
         }
     ).format(amount);
-
 }
 
-
-/* =========================================================
-   VALIDATION HELPERS
-========================================================= */
-
+/* VALIDATION HELPERS */
 function isValidEmail(
     email
 ) {
-
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
         .test(
             String(email)
         );
-
 }
-
 
 function isValidPhone(
     phone
 ) {
-
     /*
      * Allows international numbers,
      * spaces, parentheses, hyphens and
@@ -3217,71 +2653,48 @@ function isValidPhone(
         .test(
             String(phone)
         );
-
 }
 
-
-/* =========================================================
-   GENERAL DOM HELPERS
-========================================================= */
-
+/* GENERAL DOM HELPERS */
 function setField(
     selector,
     value
 ) {
-
     const element =
         document.querySelector(
             selector
         );
-
-
     if (!element) {
         return;
     }
-
-
     element.value =
         value ?? "";
-
 }
-
 
 function setText(
     selector,
     value
 ) {
-
     const element =
         document.querySelector(
             selector
         );
-
-
     if (!element) {
         return;
     }
-
-
     element.textContent =
         value ?? "";
-
 }
-
 
 function escapeHtml(
     value
 ) {
-
     if (
         value === null ||
         value === undefined
     ) {
-
         return "";
-
     }
-
 
     return String(value)
         .replace(
@@ -3304,211 +2717,131 @@ function escapeHtml(
             /'/g,
             "&#039;"
         );
-
 }
 
-
-/* =========================================================
-   LOADING / ERROR UI
-========================================================= */
+/*  LOADING / ERROR UI */
 
 function showStaffLoading() {
-
     const container =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffContainer
         );
-
-
     const tbody =
         document.querySelector(
             STAFF_CONFIG.SELECTORS.staffTableBody
         );
-
-
     if (container) {
-
         container.innerHTML = `
             <div class="loading-state">
-
                 <div class="spinner"></div>
-
                 <p>
                     Loading staff...
                 </p>
-
             </div>
         `;
-
     }
 
-
     if (tbody) {
-
         tbody.innerHTML = `
             <tr>
-
                 <td
                     colspan="9"
                     class="loading-state"
                 >
                     Loading staff...
                 </td>
-
             </tr>
         `;
-
     }
-
 }
 
-
 function hideStaffLoading() {
-
     document.body.classList.remove(
         "staff-loading"
     );
-
 }
-
 
 function showStaffSuccess(
     message
 ) {
-
     if (window.HotelApp) {
 
         HotelApp.showAlert(
             message,
             "success"
         );
-
     }
-
 }
-
 
 function showStaffError(
     error
 ) {
-
     const message =
         error?.message ||
         "Unable to complete staff operation.";
-
 
     console.error(
         "Staff operation error:",
         error
     );
 
-
     if (window.HotelApp) {
-
         HotelApp.showAlert(
             message,
             "error"
         );
-
     } else {
-
         alert(message);
-
     }
-
 }
 
-
-/* =========================================================
-   PUBLIC STAFF API
-========================================================= */
-
+/* PUBLIC STAFF API */
 window.HotelStaff = {
-
     load:
         loadStaff,
-
-
     refresh:
         () =>
             loadStaff(),
-
-
     get:
         getStaff,
-
-
     create:
         createStaff,
-
-
     update:
         updateStaff,
-
-
     delete:
         deleteStaff,
-
-
     activate:
         activateStaff,
-
-
     deactivate:
         deactivateStaff,
-
-
     suspend:
         suspendStaff,
-
-
     updateStatus:
         updateStaffStatus,
-
-
     changeRole:
         changeStaffRole,
-
-
     changeDepartment:
         changeStaffDepartment,
-
-
     openForm:
         openStaffForm,
-
-
     closeForm:
         closeStaffForm,
-
-
     edit:
         editStaff,
-
-
     view:
         viewStaff,
-
-
     filter:
         filterStaff,
-
-
     getState:
         () => ({
-
             ...staffState,
-
             staff:
                 [
                     ...staffState.staff
                 ],
-
             filteredStaff:
                 [
                     ...staffState.filteredStaff
                 ]
-
         })
-
 };
