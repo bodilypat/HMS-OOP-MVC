@@ -21,10 +21,7 @@
 
 "use strict";
 
-
-/* =========================================================
-   BOOKING CONFIGURATION
-========================================================= */
+/* BOOKING CONFIGURATION */
 
 const BOOKING_CONFIG = {
 
@@ -132,10 +129,7 @@ const BOOKING_CONFIG = {
 
 };
 
-
-/* =========================================================
-   BOOKING STATE
-========================================================= */
+/* BOOKING STATE */
 
 const bookingState = {
 
@@ -155,11 +149,7 @@ const bookingState = {
 
 };
 
-
-/* =========================================================
-   INITIALIZATION
-========================================================= */
-
+/* INITIALIZATION */
 document.addEventListener(
     "DOMContentLoaded",
     () => {
@@ -191,9 +181,7 @@ async function initializeBookings() {
 }
 
 
-/* =========================================================
-   EVENT INITIALIZATION
-========================================================= */
+/* EVENT INITIALIZATION */
 
 function initializeBookingEvents() {
 
@@ -201,8 +189,6 @@ function initializeBookingEvents() {
         document.querySelector(
             BOOKING_CONFIG.SELECTORS.searchInput
         );
-
-
     const statusFilter =
         document.querySelector(
             BOOKING_CONFIG.SELECTORS.statusFilter
@@ -299,11 +285,7 @@ function initializeBookingEvents() {
 
 }
 
-
-/* =========================================================
-   LOAD BOOKINGS
-========================================================= */
-
+/* LOAD BOOKINGS */
 async function loadBookings(
     filters = {}
 ) {
@@ -373,9 +355,7 @@ async function loadBookings(
 }
 
 
-/* =========================================================
-   EXTRACT BOOKING LIST
-========================================================= */
+/* EXTRACT BOOKING LIST */
 
 function extractBookingList(
     response
@@ -419,9 +399,7 @@ function extractBookingList(
 }
 
 
-/* =========================================================
-   RENDER BOOKINGS
-========================================================= */
+/* RENDER BOOKINGS */
 
 function renderBookings() {
 
@@ -432,9 +410,7 @@ function renderBookings() {
 }
 
 
-/* =========================================================
-   BOOKING CARDS
-========================================================= */
+/* BOOKING CARDS */
 
 function renderBookingCards() {
 
@@ -488,9 +464,7 @@ function renderBookingCards() {
 }
 
 
-/* =========================================================
-   CREATE BOOKING CARD
-========================================================= */
+/* CREATE BOOKING CARD */
 
 function createBookingCard(
     booking
@@ -639,9 +613,7 @@ function createBookingCard(
 }
 
 
-/* =========================================================
-   BOOKING ACTION BUTTONS
-========================================================= */
+/* BOOKING ACTION BUTTONS */
 
 function createBookingActionButtons(
     booking
@@ -743,9 +715,7 @@ function createBookingActionButtons(
 }
 
 
-/* =========================================================
-   BOOKING TABLE
-========================================================= */
+/* BOOKING TABLE */
 
 function renderBookingTable() {
 
@@ -797,9 +767,7 @@ function renderBookingTable() {
 }
 
 
-/* =========================================================
-   BOOKING TABLE ROW
-========================================================= */
+/* BOOKING TABLE ROW */
 
 function createBookingTableRow(
     booking
@@ -961,9 +929,7 @@ function createBookingTableRow(
 }
 
 
-/* =========================================================
-   SEARCH
-========================================================= */
+/* SEARCH */
 
 function debounceBookingSearch() {
 
@@ -988,9 +954,7 @@ function debounceBookingSearch() {
 }
 
 
-/* =========================================================
-   FILTER BOOKINGS
-========================================================= */
+/* FILTER BOOKINGS */
 
 function filterBookings() {
 
@@ -1128,9 +1092,7 @@ function filterBookings() {
 }
 
 
-/* =========================================================
-   ROOM FILTER
-========================================================= */
+/* ROOM FILTER */
 
 function populateRoomFilter() {
 
@@ -1221,10 +1183,7 @@ function populateRoomFilter() {
 }
 
 
-/* =========================================================
-   GET BOOKING
-========================================================= */
-
+/* GET BOOKING */
 async function getBooking(
     bookingId
 ) {
@@ -1272,10 +1231,7 @@ async function getBooking(
 }
 
 
-/* =========================================================
-   VIEW BOOKING
-========================================================= */
-
+/* VIEW BOOKING */
 async function viewBooking(
     bookingId
 ) {
@@ -1303,10 +1259,7 @@ async function viewBooking(
 }
 
 
-/* =========================================================
-   OPEN BOOKING FORM
-========================================================= */
-
+/* OPEN BOOKING FORM */
 function openBookingForm(
     booking = null
 ) {
@@ -1451,9 +1404,7 @@ function openBookingForm(
 }
 
 
-/* =========================================================
-   EDIT BOOKING
-========================================================= */
+/* EDIT BOOKING */
 
 async function editBooking(
     bookingId
@@ -1482,9 +1433,7 @@ async function editBooking(
 }
 
 
-/* =========================================================
-   BOOKING FORM DATA
-========================================================= */
+/* BOOKING FORM DATA */
 
 function getBookingFormData(
     form
@@ -1604,9 +1553,7 @@ function getBookingFormData(
 }
 
 
-/* =========================================================
-   SUBMIT BOOKING FORM
-========================================================= */
+/* SUBMIT BOOKING FORM */
 
 async function handleBookingFormSubmit(
     event
@@ -1780,10 +1727,7 @@ async function handleBookingFormSubmit(
 }
 
 
-/* =========================================================
-   VALIDATE BOOKING
-========================================================= */
-
+/* VALIDATE BOOKING */
 function validateBookingData(
     data
 ) {
@@ -1965,9 +1909,7 @@ function validateBookingData(
 }
 
 
-/* =========================================================
-   ROOM AVAILABILITY
-========================================================= */
+/* ROOM AVAILABILITY */
 
 async function checkRoomAvailability(
     roomId,
@@ -2159,9 +2101,7 @@ async function loadAvailableRooms(
 }
 
 
-/* =========================================================
-   EXTRACT ROOMS
-========================================================= */
+/* EXTRACT ROOMS */
 
 function extractRoomList(
     response
@@ -2320,9 +2260,7 @@ function renderAvailableRooms() {
 }
 
 
-/* =========================================================
-   FORM INPUT HANDLER
-========================================================= */
+/* FORM INPUT HANDLER */
 
 function handleBookingFormInput() {
 
@@ -2357,9 +2295,7 @@ function handleBookingFormInput() {
 }
 
 
-/* =========================================================
-   CALCULATE BOOKING TOTAL
-========================================================= */
+/* CALCULATE BOOKING TOTAL */
 
 function calculateBookingTotal() {
 
@@ -2520,9 +2456,7 @@ function calculateBookingTotal() {
 }
 
 
-/* =========================================================
-   CALCULATE NIGHTS
-========================================================= */
+/* CALCULATE NIGHTS */
 
 function calculateNights(
     checkIn,
@@ -2578,9 +2512,7 @@ function calculateNights(
 }
 
 
-/* =========================================================
-   CONFIRM BOOKING
-========================================================= */
+/* CONFIRM BOOKING */
 
 async function confirmBooking(
     bookingId
@@ -2595,9 +2527,7 @@ async function confirmBooking(
 }
 
 
-/* =========================================================
-   CHECK IN
-========================================================= */
+/* CHECK IN */
 
 async function checkInBooking(
     bookingId
@@ -2687,9 +2617,7 @@ async function checkOutBooking(
 }
 
 
-/* =========================================================
-   CANCEL BOOKING
-========================================================= */
+/* CANCEL BOOKING */
 
 async function cancelBooking(
     bookingId
@@ -2738,9 +2666,7 @@ async function cancelBooking(
 }
 
 
-/* =========================================================
-   UPDATE BOOKING STATUS
-========================================================= */
+/* UPDATE BOOKING STATUS */
 
 async function updateBookingStatus(
     bookingId,
@@ -2842,10 +2768,7 @@ async function updateBookingStatus(
 }
 
 
-/* =========================================================
-   UPDATE PAYMENT STATUS
-========================================================= */
-
+/* UPDATE PAYMENT STATUS */
 async function updatePaymentStatus(
     bookingId,
     paymentStatus
@@ -2923,9 +2846,7 @@ async function updatePaymentStatus(
 }
 
 
-/* =========================================================
-   BOOKING ACTION DELEGATION
-========================================================= */
+/* BOOKING ACTION DELEGATION */
 
 function handleBookingActions(
     event
@@ -3015,9 +2936,7 @@ function handleBookingActions(
 }
 
 
-/* =========================================================
-   CLOSE BOOKING FORM
-========================================================= */
+/* CLOSE BOOKING FORM */
 
 function closeBookingForm() {
 
@@ -3055,9 +2974,7 @@ function closeBookingForm() {
 }
 
 
-/* =========================================================
-   FORM UI
-========================================================= */
+/* FORM UI */
 
 function updateBookingFormTitle() {
 
@@ -3133,9 +3050,7 @@ function setBookingFormLoading(
 }
 
 
-/* =========================================================
-   BOOKING STATISTICS
-========================================================= */
+/* BOOKING STATISTICS */
 
 function updateBookingStatistics() {
 
@@ -3206,9 +3121,7 @@ function updateBookingStatistics() {
 }
 
 
-/* =========================================================
-   LOADING UI
-========================================================= */
+/* LOADING UI */
 
 function showBookingsLoading() {
 
@@ -3270,10 +3183,7 @@ function hideBookingsLoading() {
 }
 
 
-/* =========================================================
-   ERROR HANDLING
-========================================================= */
-
+/* ERROR HANDLING */
 function showBookingError(
     error
 ) {
@@ -3305,9 +3215,7 @@ function showBookingError(
 }
 
 
-/* =========================================================
-   BOOKING HELPERS
-========================================================= */
+/* BOOKING HELPERS */
 
 function getBookingId(
     booking
@@ -3643,10 +3551,7 @@ function escapeHtml(
 
 }
 
-
-/* =========================================================
-   PUBLIC BOOKING API
-========================================================= */
+/* PUBLIC BOOKING API */
 
 window.HotelBookings = {
 

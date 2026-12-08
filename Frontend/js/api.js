@@ -29,22 +29,6 @@ const AUTH_CONFIG = {
 };
 
 
-/*SESSION STORAGE */
-
-/**
- * Save authenticated session.
- *
- * Expected session:
- * {
- *     token: "...",
- *     user: {
- *         id: 1,
- *         name: "Admin",
- *         email: "admin@example.com",
- *         role: "admin"
- *     }
- * }
- */
 function saveSession(session) {
 
     if (!session) {

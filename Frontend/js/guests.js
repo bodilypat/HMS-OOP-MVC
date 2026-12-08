@@ -19,9 +19,7 @@
 "use strict";
 
 
-/* =========================================================
-   GUEST CONFIGURATION
-========================================================= */
+/* GUEST CONFIGURATION */
 
 const GUEST_CONFIG = {
 
@@ -108,9 +106,7 @@ const GUEST_CONFIG = {
 };
 
 
-/* =========================================================
-   GUEST STATE
-========================================================= */
+/* GUEST STATE */
 
 const guestState = {
 
@@ -127,9 +123,7 @@ const guestState = {
 };
 
 
-/* =========================================================
-   INITIALIZATION
-========================================================= */
+/* INITIALIZATION */
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -161,9 +155,7 @@ async function initializeGuests() {
 }
 
 
-/* =========================================================
-   EVENT INITIALIZATION
-========================================================= */
+/* EVENT INITIALIZATION */
 
 function initializeGuestEvents() {
 
@@ -264,9 +256,7 @@ function initializeGuestEvents() {
 }
 
 
-/* =========================================================
-   LOAD GUESTS
-========================================================= */
+/* LOAD GUESTS */
 
 async function loadGuests(filters = {}) {
 
@@ -322,9 +312,7 @@ async function loadGuests(filters = {}) {
 }
 
 
-/* =========================================================
-   EXTRACT GUEST LIST
-========================================================= */
+/* EXTRACT GUEST LIST */
 
 function extractGuestList(response) {
 
@@ -362,9 +350,7 @@ function extractGuestList(response) {
 }
 
 
-/* =========================================================
-   RENDER GUESTS
-========================================================= */
+/* RENDER GUESTS */
 
 function renderGuests() {
 
@@ -375,9 +361,7 @@ function renderGuests() {
 }
 
 
-/* =========================================================
-   GUEST CARDS
-========================================================= */
+/* GUEST CARDS */
 
 function renderGuestCards() {
 
@@ -423,9 +407,7 @@ function renderGuestCards() {
 }
 
 
-/* =========================================================
-   CREATE GUEST CARD
-========================================================= */
+/* CREATE GUEST CARD */
 
 function createGuestCard(guest) {
 
@@ -553,9 +535,7 @@ function createGuestCard(guest) {
 }
 
 
-/* =========================================================
-   GUEST TABLE
-========================================================= */
+/* GUEST TABLE */
 
 function renderGuestTable() {
 
@@ -732,9 +712,7 @@ function createGuestTableRow(guest) {
 }
 
 
-/* =========================================================
-   SEARCH
-========================================================= */
+/* SEARCH */
 
 function debounceGuestSearch() {
 
@@ -756,9 +734,7 @@ function debounceGuestSearch() {
 }
 
 
-/* =========================================================
-   FILTER GUESTS
-========================================================= */
+/* FILTER GUESTS */
 
 function filterGuests() {
 
@@ -877,9 +853,7 @@ function filterGuests() {
 }
 
 
-/* =========================================================
-   COUNTRY FILTER
-========================================================= */
+/* COUNTRY FILTER */
 
 function populateCountryFilter() {
 
@@ -956,9 +930,7 @@ function populateCountryFilter() {
 }
 
 
-/* =========================================================
-   GET SINGLE GUEST
-========================================================= */
+/* GET SINGLE GUEST */
 
 async function getGuest(guestId) {
 
@@ -1004,9 +976,7 @@ async function getGuest(guestId) {
 }
 
 
-/* =========================================================
-   VIEW GUEST
-========================================================= */
+/* VIEW GUEST */
 
 async function viewGuest(guestId) {
 
@@ -1040,9 +1010,7 @@ async function viewGuest(guestId) {
 }
 
 
-/* =========================================================
-   OPEN GUEST FORM
-========================================================= */
+/* OPEN GUEST FORM */
 
 function openGuestForm(
     guest = null
@@ -1186,11 +1154,7 @@ function openGuestForm(
 
 }
 
-
-/* =========================================================
-   EDIT GUEST
-========================================================= */
-
+/* EDIT GUEST */
 async function editGuest(
     guestId
 ) {
@@ -1216,9 +1180,7 @@ async function editGuest(
 }
 
 
-/* =========================================================
-   SUBMIT GUEST FORM
-========================================================= */
+/* SUBMIT GUEST FORM */
 
 async function handleGuestFormSubmit(
     event
@@ -1333,9 +1295,7 @@ async function handleGuestFormSubmit(
 }
 
 
-/* =========================================================
-   GET FORM DATA
-========================================================= */
+/* GET FORM DATA */
 
 function getGuestFormData(
     form
@@ -1461,9 +1421,7 @@ function getGuestFormData(
 }
 
 
-/* =========================================================
-   VALIDATE GUEST
-========================================================= */
+/* VALIDATE GUEST */
 
 function validateGuestData(
     data
@@ -1553,9 +1511,7 @@ function validateGuestData(
 }
 
 
-/* =========================================================
-   DELETE GUEST
-========================================================= */
+/* DELETE GUEST */
 
 async function deleteGuest(
     guestId
@@ -1628,9 +1584,7 @@ async function deleteGuest(
 }
 
 
-/* =========================================================
-   UPDATE GUEST STATUS
-========================================================= */
+/* UPDATE GUEST STATUS */
 
 async function changeGuestStatus(
     guestId,
@@ -1702,10 +1656,7 @@ async function changeGuestStatus(
 
 }
 
-
-/* =========================================================
-   GUEST ACTION DELEGATION
-========================================================= */
+/* GUEST ACTION DELEGATION */
 
 function handleGuestActions(
     event
@@ -1768,10 +1719,7 @@ function handleGuestActions(
 }
 
 
-/* =========================================================
-   CLOSE GUEST FORM
-========================================================= */
-
+/* CLOSE GUEST FORM */
 function closeGuestForm() {
 
     const form =
@@ -1882,9 +1830,7 @@ function setGuestFormLoading(
 }
 
 
-/* =========================================================
-   GUEST STATISTICS
-========================================================= */
+/* GUEST STATISTICS */
 
 function updateGuestStatistics() {
 
@@ -1917,9 +1863,7 @@ function updateGuestStatistics() {
 }
 
 
-/* =========================================================
-   LOADING STATE
-========================================================= */
+/* LOADING STATE */
 
 function showGuestsLoading() {
 
@@ -1979,9 +1923,7 @@ function hideGuestsLoading() {
 }
 
 
-/* =========================================================
-   ERROR HANDLING
-========================================================= */
+/* ERROR HANDLING */
 
 function showGuestError(
     error
@@ -2014,9 +1956,7 @@ function showGuestError(
 }
 
 
-/* =========================================================
-   GUEST HELPERS
-========================================================= */
+/* GUEST HELPERS */
 
 function getGuestId(
     guest
@@ -2228,9 +2168,7 @@ function escapeHtml(
 }
 
 
-/* =========================================================
-   PUBLIC GUEST API
-========================================================= */
+/* PUBLIC GUEST API */
 
 window.HotelGuests = {
 
