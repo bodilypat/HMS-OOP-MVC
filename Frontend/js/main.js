@@ -14,8 +14,7 @@
 
 "use strict";
 
-/* 
-   APPLICATION INITIALIZATION */
+/* APPLICATION INITIALIZATION */
 
 document.addEventListener("DOMContentLoaded", () => {
     initializeApp();
@@ -60,7 +59,6 @@ function initializeSidebar() {
 
 
 /* NAVIGATION */
-
 function initializeNavigation() {
     const navigationLinks = document.querySelectorAll("[data-page]");
 
@@ -79,9 +77,7 @@ function initializeNavigation() {
     });
 }
 
-
 /* ACTIVE NAVIGATION */
-
 function setActiveNavigation() {
     const currentPath = window.location.pathname;
 
@@ -106,9 +102,7 @@ function setActiveNavigation() {
     });
 }
 
-
 /* LOGOUT */
-
 function initializeLogout() {
     const logoutButtons = document.querySelectorAll(
         "#logoutBtn, .logout-btn, [data-action='logout']"
@@ -132,9 +126,7 @@ function logoutUser() {
     window.location.href = "../pages/auth/login.html";
 }
 
-
 /* ALERT SYSTEM */
-
 function initializeAlerts() {
     const alerts = document.querySelectorAll(".alert");
 
@@ -200,9 +192,7 @@ function closeAlert(alert) {
     }, 200);
 }
 
-
 /* MODAL SYSTEM */
-
 function initializeModals() {
     document.addEventListener("click", event => {
 
@@ -282,9 +272,7 @@ function closeAllModals() {
     document.body.classList.remove("modal-open");
 }
 
-
 /* CONFIRMATION */
-
 function confirmAction(message) {
     return window.confirm(
         message || "Are you sure you want to continue?"
@@ -292,7 +280,6 @@ function confirmAction(message) {
 }
 
 /* LOADING STATE */
-
 function showLoading(element) {
     if (!element) {
         return;
@@ -321,9 +308,7 @@ function hideLoading(element) {
     }
 }
 
-
 /* FORM UTILITIES */
-
 function resetForm(form) {
     if (!form) {
         return;
@@ -345,9 +330,7 @@ function resetForm(form) {
     });
 }
 
-
 /* DATE & CURRENCY UTILITIES */
-
 function formatCurrency(amount, currency = "USD") {
     const value = Number(amount);
 
@@ -379,9 +362,7 @@ function formatDate(date) {
     }).format(parsedDate);
 }
 
-
 /* DEBOUNCE */
-
 function debounce(callback, delay = 300) {
     let timeout;
 
@@ -394,18 +375,14 @@ function debounce(callback, delay = 300) {
     };
 }
 
-
 /* AUTHENTICATION HELPER */
-
 function isAuthenticated() {
     const token = localStorage.getItem("auth_token");
 
     return Boolean(token);
 }
 
-
 /* PAGE PROTECTION */
-
 function requireAuthentication() {
     if (!isAuthenticated()) {
         window.location.href = "../pages/auth/login.html";
@@ -415,9 +392,7 @@ function requireAuthentication() {
     return true;
 }
 
-
 /* GLOBAL EXPORTS */
-
 window.HotelApp = {
     showAlert,
     closeAlert,
