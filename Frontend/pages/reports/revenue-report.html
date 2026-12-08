@@ -46,7 +46,7 @@
 
 		<section class="panel table-wrap" aria-labelledby="breakdown-title">
 			<div class="table-head"><h2 id="breakdown-title">Revenue breakdown</h2><span class="muted" id="period"></span></div>
-			<div id="message" class="status" role="status">Choose a date range and run the report.</div>
+			<div id="message" class="status" role="status" aria-live="polite">Choose a date range and run the report.</div>
 			<table id="results" hidden>
 				<thead><tr><th>Date</th><th>Room</th><th>Food &amp; beverage</th><th>Other</th><th>Tax</th><th>Total</th></tr></thead>
 				<tbody></tbody><tfoot><tr><td>Total</td><td id="sumRoom"></td><td id="sumFood"></td><td id="sumOther"></td><td id="sumTax"></td><td id="sumTotal"></td></tr></tfoot>
@@ -97,8 +97,12 @@
 			// Export endpoint streams a CSV attachment after applying the same authorization and filters.
 			window.location.assign(`/api/reports/revenue-export.php?${query}`);
 		});
+		const toDateInput = date => {
+			const year = date.getFullYear(), month = String(date.getMonth() + 1).padStart(2, '0'), day = String(date.getDate()).padStart(2, '0');
+			return `${year}-${month}-${day}`;
+		};
 		const today = new Date(), first = new Date(today.getFullYear(), today.getMonth(), 1);
-		$('from').value = first.toISOString().slice(0,10); $('to').value = today.toISOString().slice(0,10);
+		$('from').value = toDateInput(first); $('to').value = toDateInput(today);
 	</script>
 </body>
 </html>

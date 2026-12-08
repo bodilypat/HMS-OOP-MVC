@@ -69,6 +69,12 @@
         transform: translateY(-1px);
       }
 
+      .button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+        transform: none;
+      }
+
       .button:focus-visible {
         outline: 2px solid #a5b4fc;
         outline-offset: 3px;
@@ -252,6 +258,12 @@
         border-radius: 10px;
       }
 
+      caption {
+        text-align: left;
+        padding: 0 16px 12px;
+        color: var(--muted);
+      }
+
       th, td {
         text-align: left;
         padding: 14px 16px;
@@ -318,6 +330,13 @@
         clip: rect(0, 0, 0, 0);
         white-space: nowrap;
         border: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
       }
 
       @media (max-width: 860px) {
@@ -475,14 +494,15 @@
 
         <div class="table-wrap" role="region" aria-label="Recent hotel reservations" tabindex="0">
         <table>
+          <caption class="sr-only">Recent hotel reservations, including guest, booking, room, check-in, total, and status.</caption>
           <thead>
             <tr>
-              <th>Guest</th>
-              <th>Booking ID</th>
-              <th>Room</th>
-              <th>Check-in</th>
-              <th>Total</th>
-              <th>Status</th>
+              <th scope="col">Guest</th>
+              <th scope="col">Booking ID</th>
+              <th scope="col">Room</th>
+              <th scope="col">Check-in</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
             </tr>
           </thead>
           <tbody id="reservation-rows">
@@ -554,6 +574,9 @@
       }
 
       function renderReport(payload) {
+        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+          throw new Error("Invalid report response");
+        }
         const data = payload.data && typeof payload.data === "object" ? payload.data : payload;
         ["revenue", "bookings", "occupancy", "satisfaction"].forEach((key) => {
           if (data[key] !== undefined) {
@@ -571,13 +594,14 @@
         if (Array.isArray(data.monthlyRevenue)) {
           const chart = document.getElementById("revenue-chart");
           chart.replaceChildren();
-          const max = Math.max(...data.monthlyRevenue.map((item) => Number(item.revenue) || 0), 1);
+          const revenues = data.monthlyRevenue.map((item) => Number(item.revenue) || 0);
+          const max = Math.max(...revenues, 1);
           data.monthlyRevenue.forEach((item, index) => {
             const group = document.createElement("div");
             group.className = "bar-group";
             const bar = document.createElement("div");
             bar.className = `bar${index % 2 ? " alt" : ""}`;
-            bar.style.height = `${Math.max(5, (Number(item.revenue) / max) * 100)}%`;
+            bar.style.height = `${Math.max(5, (revenues[index] / max) * 100)}%`;
             const label = document.createElement("div");
             label.className = "bar-label";
             label.textContent = item.month;
@@ -659,7 +683,11 @@
 
       function exportReport() {
         const rows = Array.from(document.querySelectorAll(".table-wrap tr"))
-          .map((row) => Array.from(row.cells, (cell) => `"${cell.textContent.trim().replace(/"/g, '""')}"`).join(","));
+          .map((row) => Array.from(row.cells, (cell) => {
+            let value = cell.textContent.trim();
+            if (/^[\s\u0000-\u001f]*[=+@-]/.test(value)) value = `'${value}`;
+            return `"${value.replace(/"/g, '""')}"`;
+          }).join(","));
         if (rows.length < 2) {
           setMessage("There are no reservations to export.");
           return;

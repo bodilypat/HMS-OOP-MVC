@@ -77,26 +77,39 @@
         event.preventDefault();
         if (!form.reportValidity()) return;
         if (start.value > end.value) { status.textContent = 'Start date must be on or before end date.'; status.classList.add('error'); return; }
-        if (controller) controller.abort(); controller = new AbortController(); run.disabled = true;
+        if (controller) controller.abort();
+        const requestController = new AbortController();
+        controller = requestController;
+        run.disabled = true;
         status.classList.remove('error'); status.textContent = 'Loading report…';
         const query = new URLSearchParams({ start_date: start.value, end_date: end.value });
         try {
-          const response = await fetch(`${endpoint}?${query}`, { headers: { Accept: 'application/json' }, credentials: 'same-origin', signal: controller.signal });
+          const response = await fetch(`${endpoint}?${query}`, { headers: { Accept: 'application/json' }, credentials: 'same-origin', signal: requestController.signal });
           if (!response.ok) throw new Error(`Request failed (${response.status}).`);
           const data = await response.json();
           if (!data || !data.summary || !Array.isArray(data.daily)) throw new Error('Unexpected report response.');
           render(data); status.textContent = `Report loaded for ${dateLabel(start.value)} – ${dateLabel(end.value)}.`;
         } catch (error) {
           if (error.name !== 'AbortError') { status.textContent = `${error.message} Check the PHP report endpoint and try again.`; status.classList.add('error'); }
-        } finally { run.disabled = false; }
+        } finally {
+          if (controller === requestController) {
+            run.disabled = false;
+            controller = null;
+          }
+        }
       });
       exportButton.addEventListener('click', () => {
         if (!rows.length) return;
         const columns = ['date', 'occupancy_rate', 'rooms_sold', 'rooms_available', 'out_of_service'];
-        const escapeCsv = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
+        const escapeCsv = value => {
+          let text = String(value ?? '');
+          if (/^[\t\r\n ]*[=+\-@]/.test(text)) text = `'${text}`;
+          return `"${text.replaceAll('"', '""')}"`;
+        };
         const csv = [columns.join(','), ...rows.map(item => columns.map(key => escapeCsv(item[key])).join(','))].join('\r\n');
         const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-        const link = document.createElement('a'); link.href = url; link.download = `occupancy-${start.value}-to-${end.value}.csv`; link.click(); URL.revokeObjectURL(url);
+        const link = document.createElement('a'); link.href = url; link.download = `occupancy-${start.value}-to-${end.value}.csv`; link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
       });
       const today = new Date();
       const isoToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
