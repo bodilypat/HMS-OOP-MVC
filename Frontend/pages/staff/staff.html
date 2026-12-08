@@ -568,7 +568,7 @@
       <div class="header-row">
         <h1>Staff Management</h1>
         <div class="actions">
-          <button class="btn btn-secondary" type="button">Export List</button>
+          <button class="btn btn-secondary" id="exportStaffBtn" type="button">Export List</button>
           <button class="btn btn-primary" id="addStaffBtn" type="button">+ Add Staff</button>
         </div>
       </div>
@@ -635,7 +635,7 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="staffTableBody"></tbody>
+              <tbody id="staffTableBody" aria-live="polite"></tbody>
             </table>
           </div>
         </section>
@@ -798,11 +798,14 @@
         const selected = statusFilter.value;
 
         return staffMembers.filter((member) => {
+          const name = String(member.name ?? '');
+          const role = String(member.role ?? '');
+          const department = String(member.department ?? '');
           const matchesQuery =
             !query ||
-            member.name.toLowerCase().includes(query) ||
-            member.role.toLowerCase().includes(query) ||
-            member.department.toLowerCase().includes(query);
+            name.toLowerCase().includes(query) ||
+            role.toLowerCase().includes(query) ||
+            department.toLowerCase().includes(query);
 
           const matchesStatus = selected === 'all' || member.status === selected;
           return matchesQuery && matchesStatus;
@@ -811,6 +814,11 @@
 
       function renderTable() {
         const filtered = getFilteredStaff();
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = '<tr><td class="empty-state" colspan="7">No staff members match your search or filters.</td></tr>';
+          return;
+        }
 
         tableBody.innerHTML = filtered
           .map(
@@ -848,6 +856,29 @@
             openModal('Edit', member);
           });
         });
+      }
+
+      function exportStaff() {
+        const rows = getFilteredStaff();
+        if (rows.length === 0) {
+          alert('There are no staff members to export.');
+          return;
+        }
+
+        const columns = ['name', 'email', 'role', 'department', 'status', 'shift', 'phone'];
+        const csvValue = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+        const csv = [
+          columns.join(','),
+          ...rows.map((member) => columns.map((column) => csvValue(member[column])).join(','))
+        ].join('\r\n');
+        const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'staff-list.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
       }
 
       function renderRoleSummary() {
@@ -935,6 +966,7 @@
       });
 
       document.getElementById('addStaffBtn').addEventListener('click', () => openModal('Add'));
+      document.getElementById('exportStaffBtn').addEventListener('click', exportStaff);
       document.getElementById('closeModalBtn').addEventListener('click', closeModal);
       document.getElementById('cancelBtn').addEventListener('click', closeModal);
       document.getElementById('staffModal').addEventListener('click', (event) => {
