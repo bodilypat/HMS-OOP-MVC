@@ -18,10 +18,7 @@
  */
 
 "use strict";
-
-
 /* VALIDATION CONFIGURATION */
-
 const VALIDATION_CONFIG = {
     classes: {
         error:
@@ -76,7 +73,6 @@ document.addEventListener(
 );
 
 function initializeValidation() {
-
     const forms =
         document.querySelectorAll(
             VALIDATION_CONFIG.selectors.forms
@@ -103,7 +99,6 @@ function initializeValidation() {
         handleFieldInput,
         true
     );
-
 }
 
 /* FORM REGISTRATION */
@@ -260,9 +255,7 @@ function detectFormType(
 
 }
 
-
 /* FORM SUBMISSION */
-
 function handleFormSubmit(
     event,
     form
@@ -286,11 +279,7 @@ function handleFormSubmit(
         return false;
 
     }
-
-    /*
-     * Prevent accidental double submissions.
-     */
-
+    /* Prevent accidental double submissions. */
     if (
         validationState.submitting.has(
             form
@@ -336,16 +325,13 @@ function handleFormSubmit(
             validationState.submitting.delete(
                 form
             );
-
         },
         1500
     );
     return true;
-
 }
 
 /* VALIDATE FORM */
-
 function validateForm(
     form
 ) {
@@ -444,7 +430,6 @@ function validateForm(
 }
 
 /* FIELD VALIDATION */
-
 function validateField(
     field,
     form = null,
@@ -524,7 +509,6 @@ function validateField(
         };
     }
 
-
     /*
      * Don't run format validation on an
      * optional empty field.
@@ -533,46 +517,33 @@ function validateField(
         result.valid &&
         !isEmpty(value)
     ) {
-
         result =
             validateFieldType(
                 field,
                 value
             );
-
     }
 
-
     if (showMessage) {
-
         setFieldValidationState(
             field,
             result
         );
-
     }
-
-
     return result;
 
 }
 
-
-/* =========================================================
-   FIELD TYPE VALIDATION
-========================================================= */
-
+/* FIELD TYPE VALIDATION */
 function validateFieldType(
     field,
     value
 ) {
-
     const name =
         getFieldName(
             field
         )
             .toLowerCase();
-
 
     const type =
         (
@@ -581,7 +552,6 @@ function validateFieldType(
         )
             .toLowerCase();
 
-
     /*
      * Email.
      */
@@ -589,13 +559,11 @@ function validateFieldType(
         type === "email" ||
         name.includes("email")
     ) {
-
         return validateEmail(
             value
         );
 
     }
-
 
     /*
      * Password.
@@ -604,14 +572,11 @@ function validateFieldType(
         type === "password" ||
         name.includes("password")
     ) {
-
         return validatePassword(
             value,
             field
         );
-
     }
-
 
     /*
      * Phone.
@@ -621,13 +586,10 @@ function validateFieldType(
         name.includes("mobile") ||
         name.includes("contact")
     ) {
-
         return validatePhone(
             value
         );
-
     }
-
 
     /*
      * Name.
@@ -639,13 +601,10 @@ function validateFieldType(
         name.includes("last_name") ||
         name.includes("guest_name")
     ) {
-
         return validateName(
             value
         );
-
     }
-
 
     /*
      * Date.
@@ -654,13 +613,10 @@ function validateFieldType(
         type === "date" ||
         name.includes("date")
     ) {
-
         return validateDate(
             value
         );
-
     }
-
 
     /*
      * URL.
@@ -698,8 +654,6 @@ function validateFieldType(
         );
 
     }
-
-
     /*
      * Room number.
      */
@@ -713,8 +667,6 @@ function validateFieldType(
         );
 
     }
-
-
     /*
      * Card number.
      */
@@ -728,8 +680,6 @@ function validateFieldType(
         );
 
     }
-
-
     /*
      * CVV.
      */
@@ -741,10 +691,7 @@ function validateFieldType(
         return validateCVV(
             value
         );
-
     }
-
-
     /*
      * Generic length rules.
      */
@@ -756,17 +703,11 @@ function validateFieldType(
 }
 
 
-/* =========================================================
-   AUTHENTICATION VALIDATION
-========================================================= */
-
+/*  AUTHENTICATION VALIDATION */
 function validateLoginForm(
     form
 ) {
-
     const errors = {};
-
-
     const email =
         getField(
             form,
@@ -775,8 +716,6 @@ function validateLoginForm(
                 "username"
             ]
         );
-
-
     const password =
         getField(
             form,
@@ -784,20 +723,15 @@ function validateLoginForm(
                 "password"
             ]
         );
-
-
     if (
         email &&
         isEmpty(
             getFieldValue(email)
         )
     ) {
-
         errors.email =
             "Email or username is required.";
-
     }
-
 
     if (
         password &&
@@ -805,25 +739,16 @@ function validateLoginForm(
             getFieldValue(password)
         )
     ) {
-
         errors.password =
             "Password is required.";
-
     }
-
-
     return errors;
-
 }
-
 
 function validateRegisterForm(
     form
 ) {
-
     const errors = {};
-
-
     const password =
         getField(
             form,
@@ -831,7 +756,6 @@ function validateRegisterForm(
                 "password"
             ]
         );
-
 
     const confirmPassword =
         getField(
@@ -842,17 +766,14 @@ function validateRegisterForm(
             ]
         );
 
-
     if (
         password &&
         confirmPassword &&
         getFieldValue(password) !==
         getFieldValue(confirmPassword)
     ) {
-
         errors.confirm_password =
             "Passwords do not match.";
-
         setFieldValidationState(
             confirmPassword,
             {
@@ -866,7 +787,6 @@ function validateRegisterForm(
 
     }
 
-
     const terms =
         getField(
             form,
@@ -877,16 +797,13 @@ function validateRegisterForm(
             ]
         );
 
-
     if (
         terms &&
         terms.type === "checkbox" &&
         !terms.checked
     ) {
-
         errors.terms =
             "You must accept the terms and conditions.";
-
         setFieldValidationState(
             terms,
             {
@@ -897,22 +814,14 @@ function validateRegisterForm(
                     errors.terms
             }
         );
-
     }
-
-
     return errors;
-
 }
-
 
 function validateForgotPasswordForm(
     form
 ) {
-
     const errors = {};
-
-
     const email =
         getField(
             form,
@@ -920,7 +829,6 @@ function validateForgotPasswordForm(
                 "email"
             ]
         );
-
 
     if (
         email &&
@@ -928,7 +836,6 @@ function validateForgotPasswordForm(
             getFieldValue(email)
         )
     ) {
-
         const result =
             validateEmail(
                 getFieldValue(
@@ -936,33 +843,20 @@ function validateForgotPasswordForm(
                 )
             );
 
-
         if (!result.valid) {
-
             errors.email =
                 result.message;
-
         }
 
     }
-
-
     return errors;
-
 }
 
-
-/* =========================================================
-   GUEST VALIDATION
-========================================================= */
-
+/*GUEST VALIDATION */
 function validateGuestForm(
     form
 ) {
-
     const errors = {};
-
-
     const email =
         getField(
             form,
@@ -970,7 +864,6 @@ function validateGuestForm(
                 "email"
             ]
         );
-
 
     const phone =
         getField(
@@ -980,7 +873,6 @@ function validateGuestForm(
                 "mobile"
             ]
         );
-
 
     const idNumber =
         getField(
@@ -992,29 +884,23 @@ function validateGuestForm(
             ]
         );
 
-
     if (
         email &&
         !isEmpty(
             getFieldValue(email)
         )
     ) {
-
         const result =
             validateEmail(
                 getFieldValue(email)
             );
 
-
         if (!result.valid) {
 
             errors.email =
                 result.message;
-
         }
-
     }
-
 
     if (
         phone &&
@@ -1022,22 +908,16 @@ function validateGuestForm(
             getFieldValue(phone)
         )
     ) {
-
         const result =
             validatePhone(
                 getFieldValue(phone)
             );
 
-
         if (!result.valid) {
-
             errors.phone =
                 result.message;
-
         }
-
     }
-
 
     if (
         idNumber &&
@@ -1045,36 +925,23 @@ function validateGuestForm(
             getFieldValue(idNumber)
         )
     ) {
-
         if (
             getFieldValue(idNumber)
                 .length < 4
         ) {
-
             errors.id_number =
                 "Identification number is too short.";
-
         }
-
     }
-
-
     return errors;
-
 }
 
 
-/* =========================================================
-   ROOM VALIDATION
-========================================================= */
-
+/* ROOM VALIDATION */
 function validateRoomForm(
     form
 ) {
-
     const errors = {};
-
-
     const roomNumber =
         getField(
             form,
@@ -1084,7 +951,6 @@ function validateRoomForm(
             ]
         );
 
-
     const roomType =
         getField(
             form,
@@ -1093,7 +959,6 @@ function validateRoomForm(
                 "type"
             ]
         );
-
 
     const rate =
         getField(
@@ -1105,14 +970,12 @@ function validateRoomForm(
             ]
         );
 
-
     if (
         roomNumber &&
         !isEmpty(
             getFieldValue(roomNumber)
         )
     ) {
-
         const result =
             validateRoomNumber(
                 getFieldValue(
@@ -1120,16 +983,11 @@ function validateRoomForm(
                 )
             );
 
-
         if (!result.valid) {
-
             errors.room_number =
                 result.message;
-
         }
-
     }
-
 
     if (
         roomType &&
@@ -1137,12 +995,9 @@ function validateRoomForm(
             getFieldValue(roomType)
         )
     ) {
-
         errors.room_type =
             "Please select a room type.";
-
     }
-
 
     if (
         rate &&
@@ -1150,40 +1005,26 @@ function validateRoomForm(
             getFieldValue(rate)
         )
     ) {
-
         const result =
             validateNumber(
                 rate,
                 getFieldValue(rate)
             );
 
-
         if (!result.valid) {
-
             errors.rate =
                 result.message;
-
         }
-
     }
-
-
     return errors;
-
 }
 
 
-/* =========================================================
-   BOOKING VALIDATION
-========================================================= */
-
+/* BOOKING VALIDATION */
 function validateBookingForm(
     form
 ) {
-
     const errors = {};
-
-
     const checkIn =
         getField(
             form,
@@ -1193,7 +1034,6 @@ function validateBookingForm(
                 "check_in_date"
             ]
         );
-
 
     const checkOut =
         getField(
@@ -1205,7 +1045,6 @@ function validateBookingForm(
             ]
         );
 
-
     const guests =
         getField(
             form,
@@ -1215,7 +1054,6 @@ function validateBookingForm(
                 "number_of_guests"
             ]
         );
-
 
     if (
         checkIn &&
@@ -1227,19 +1065,14 @@ function validateBookingForm(
             getFieldValue(checkOut)
         )
     ) {
-
         const start =
             new Date(
                 getFieldValue(checkIn)
             );
-
-
         const end =
             new Date(
                 getFieldValue(checkOut)
             );
-
-
         if (
             Number.isNaN(
                 start.getTime()
@@ -1248,22 +1081,15 @@ function validateBookingForm(
                 end.getTime()
             )
         ) {
-
             errors.check_in =
                 "Please enter valid booking dates.";
-
         } else if (
             end <= start
         ) {
-
             errors.check_out =
                 "Check-out date must be after check-in date.";
-
         }
-
     }
-
-
     /*
      * Check-in cannot be in the past unless
      * the form explicitly allows it.
@@ -1276,40 +1102,29 @@ function validateBookingForm(
         form.dataset.allowPastDates !==
         "true"
     ) {
-
         const today =
             startOfDay(
                 new Date()
             );
-
-
         const checkInDate =
             startOfDay(
                 new Date(
                     getFieldValue(checkIn)
                 )
             );
-
-
         if (
             checkInDate < today
         ) {
-
             errors.check_in =
                 "Check-in date cannot be in the past.";
-
         }
-
     }
-
-
     if (
         guests &&
         !isEmpty(
             getFieldValue(guests)
         )
     ) {
-
         const result =
             validateNumber(
                 guests,
@@ -1322,34 +1137,20 @@ function validateBookingForm(
                         50
                 }
             );
-
-
         if (!result.valid) {
-
             errors.guests =
                 "Number of guests must be between 1 and 50.";
-
         }
-
     }
-
-
     return errors;
-
 }
 
-
-/* =========================================================
-   PAYMENT VALIDATION
-========================================================= */
+/* PAYMENT VALIDATION */
 
 function validatePaymentForm(
     form
 ) {
-
     const errors = {};
-
-
     const amount =
         getField(
             form,
@@ -1359,8 +1160,6 @@ function validatePaymentForm(
                 "total"
             ]
         );
-
-
     const method =
         getField(
             form,
@@ -1369,15 +1168,12 @@ function validatePaymentForm(
                 "method"
             ]
         );
-
-
     if (
         amount &&
         !isEmpty(
             getFieldValue(amount)
         )
     ) {
-
         const result =
             validateNumber(
                 amount,
@@ -1388,30 +1184,20 @@ function validatePaymentForm(
                 }
             );
 
-
         if (!result.valid) {
-
             errors.amount =
                 "Payment amount must be greater than zero.";
-
         }
-
     }
-
-
     if (
         method &&
         isEmpty(
             getFieldValue(method)
         )
     ) {
-
         errors.payment_method =
             "Please select a payment method.";
-
     }
-
-
     /*
      * Validate card fields only when card payment
      * is selected.
@@ -1422,14 +1208,11 @@ function validatePaymentForm(
                 getFieldValue(method)
             )
             : "";
-
-
     if (
         methodValue.includes("card") ||
         methodValue.includes("credit") ||
         methodValue.includes("debit")
     ) {
-
         const card =
             getField(
                 form,
@@ -1437,8 +1220,6 @@ function validatePaymentForm(
                     "card_number"
                 ]
             );
-
-
         const cvv =
             getField(
                 form,
@@ -1447,8 +1228,6 @@ function validatePaymentForm(
                     "security_code"
                 ]
             );
-
-
         const expiry =
             getField(
                 form,
@@ -1457,95 +1236,61 @@ function validatePaymentForm(
                     "expiry_date"
                 ]
             );
-
-
         if (
             card &&
             !isEmpty(
                 getFieldValue(card)
             )
         ) {
-
             const result =
                 validateCardNumber(
                     getFieldValue(card)
                 );
-
-
             if (!result.valid) {
-
                 errors.card_number =
                     result.message;
-
             }
-
         }
-
-
         if (
             cvv &&
             !isEmpty(
                 getFieldValue(cvv)
             )
         ) {
-
             const result =
                 validateCVV(
                     getFieldValue(cvv)
                 );
-
-
             if (!result.valid) {
-
                 errors.cvv =
                     result.message;
-
             }
-
         }
-
-
         if (
             expiry &&
             !isEmpty(
                 getFieldValue(expiry)
             )
         ) {
-
             const result =
                 validateCardExpiry(
                     getFieldValue(expiry)
                 );
-
-
             if (!result.valid) {
-
                 errors.expiry =
                     result.message;
-
             }
-
         }
-
     }
-
-
     return errors;
-
 }
 
-
-/* =========================================================
-   STAFF VALIDATION
-========================================================= */
-
+/* STAFF VALIDATION
+ */
 function validateStaffForm(
     form
 ) {
-
     const errors = {};
-
-
     const email =
         getField(
             form,
@@ -1553,8 +1298,6 @@ function validateStaffForm(
                 "email"
             ]
         );
-
-
     const phone =
         getField(
             form,
@@ -1563,8 +1306,6 @@ function validateStaffForm(
                 "mobile"
             ]
         );
-
-
     const salary =
         getField(
             form,
@@ -1573,61 +1314,42 @@ function validateStaffForm(
                 "wage"
             ]
         );
-
-
     if (
         email &&
         !isEmpty(
             getFieldValue(email)
         )
     ) {
-
         const result =
             validateEmail(
                 getFieldValue(email)
             );
-
-
         if (!result.valid) {
-
             errors.email =
                 result.message;
-
         }
-
     }
-
-
     if (
         phone &&
         !isEmpty(
             getFieldValue(phone)
         )
     ) {
-
         const result =
             validatePhone(
                 getFieldValue(phone)
             );
-
-
         if (!result.valid) {
-
             errors.phone =
                 result.message;
-
         }
-
     }
-
-
     if (
         salary &&
         !isEmpty(
             getFieldValue(salary)
         )
     ) {
-
         const result =
             validateNumber(
                 salary,
@@ -1638,189 +1360,117 @@ function validateStaffForm(
                 }
             );
 
-
         if (!result.valid) {
-
             errors.salary =
                 result.message;
 
         }
-
     }
-
-
     return errors;
-
 }
 
-
-/* =========================================================
-   CROSS-FIELD FORM RULES
-========================================================= */
+/* CROSS-FIELD FORM RULES */
 
 function validateFormRules(
     form,
     type
 ) {
-
     switch (type) {
-
         case "login":
-
             return validateLoginForm(
                 form
             );
-
-
         case "register":
-
             return validateRegisterForm(
                 form
             );
-
-
         case "forgot-password":
-
             return validateForgotPasswordForm(
                 form
             );
-
-
         case "guest":
-
             return validateGuestForm(
                 form
             );
-
-
         case "room":
-
             return validateRoomForm(
                 form
             );
-
-
         case "booking":
-
             return validateBookingForm(
                 form
             );
-
-
         case "payment":
-
             return validatePaymentForm(
                 form
             );
-
-
         case "staff":
-
             return validateStaffForm(
                 form
             );
-
-
         default:
-
             return {};
-
     }
-
 }
 
-
-/* =========================================================
-   EMAIL
-========================================================= */
-
+/* EMAIL */
 function validateEmail(
     email
 ) {
-
     const value =
         String(
             email ||
             ""
         )
             .trim();
-
-
     /*
      * Practical email validation.
      */
     const pattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-
     if (!pattern.test(value)) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid email address."
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   PASSWORD
-========================================================= */
-
+/* PASSWORD
+ */
 function validatePassword(
     password,
     field = null
 ) {
-
     const value =
         String(
             password ||
             ""
         );
-
-
     const min =
         Number(
             field?.dataset?.minLength ||
             VALIDATION_CONFIG.limits.passwordMin
         );
-
-
     if (
         value.length <
         min
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `Password must be at least ${min} characters.`
-
         };
-
     }
-
 
     /*
      * If the field explicitly requires strong passwords,
@@ -1830,150 +1480,91 @@ function validatePassword(
         field?.dataset?.strongPassword ===
         "true"
     ) {
-
         if (
             !/[A-Z]/.test(value)
         ) {
-
             return {
-
                 valid:
                     false,
-
                 message:
                     "Password must contain an uppercase letter."
-
             };
-
         }
-
-
         if (
             !/[a-z]/.test(value)
         ) {
-
             return {
-
                 valid:
                     false,
-
                 message:
                     "Password must contain a lowercase letter."
-
             };
-
         }
-
-
         if (
             !/[0-9]/.test(value)
         ) {
-
             return {
-
                 valid:
                     false,
-
                 message:
                     "Password must contain a number."
-
             };
-
         }
-
-
         if (
             !/[^A-Za-z0-9]/.test(value)
         ) {
-
             return {
-
                 valid:
                     false,
-
                 message:
                     "Password must contain a special character."
-
             };
-
         }
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   NAME
-========================================================= */
-
+/* NAME */
 function validateName(
     name
 ) {
-
     const value =
         String(
             name ||
             ""
         )
             .trim();
-
-
     const min =
         VALIDATION_CONFIG.limits.nameMin;
-
-
     const max =
         VALIDATION_CONFIG.limits.nameMax;
-
-
     if (
         value.length <
         min
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `Name must contain at least ${min} characters.`
-
         };
-
     }
-
-
     if (
         value.length >
         max
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `Name cannot exceed ${max} characters.`
-
         };
-
     }
-
-
     /*
      * Allow letters, spaces, apostrophes,
      * periods and hyphens.
@@ -1983,206 +1574,134 @@ function validateName(
             value
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Name contains invalid characters."
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   PHONE
-========================================================= */
-
+/* PHONE */
 function validatePhone(
     phone
 ) {
-
     const value =
         String(
             phone ||
             ""
         )
             .trim();
-
-
     const digits =
         value.replace(
             /\D/g,
             ""
         );
-
-
     if (
         digits.length <
         VALIDATION_CONFIG.limits.phoneMin
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid phone number."
-
         };
-
     }
-
 
     if (
         digits.length >
         VALIDATION_CONFIG.limits.phoneMax
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Phone number is too long."
-
         };
-
     }
-
 
     if (
         !/^[+\d\s().-]+$/.test(
             value
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Phone number contains invalid characters."
-
         };
-
     }
 
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   DATE
-========================================================= */
-
+/* DATE */
 function validateDate(
     value
 ) {
-
     const date =
         new Date(
             value
         );
-
-
     if (
         !value ||
         Number.isNaN(
             date.getTime()
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid date."
-
         };
-
     }
 
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   NUMBER
-========================================================= */
+/* NUMBER */
 
 function validateNumber(
     field,
     value,
     options = {}
 ) {
-
     const number =
         Number(
             value
         );
-
-
     if (
         !Number.isFinite(
             number
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid number."
-
         };
-
     }
-
-
     const min =
         options.min ??
         (
@@ -2190,8 +1709,6 @@ function validateNumber(
                 ? Number(field.min)
                 : null
         );
-
-
     const max =
         options.max ??
         (
@@ -2199,107 +1716,67 @@ function validateNumber(
                 ? Number(field.max)
                 : null
         );
-
-
     if (
         min !== null &&
         Number.isFinite(min) &&
         number < min
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `Value must be at least ${min}.`
-
         };
-
     }
-
-
     if (
         max !== null &&
         Number.isFinite(max) &&
         number > max
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `Value cannot exceed ${max}.`
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   ROOM NUMBER
-========================================================= */
-
+/* ROOM NUMBER */
 function validateRoomNumber(
     value
 ) {
-
     const room =
         String(
             value ||
             ""
         )
             .trim();
-
-
     if (!room) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Room number is required."
-
         };
-
     }
-
-
     if (
         room.length >
         VALIDATION_CONFIG.limits.roomNumberMax
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Room number is too long."
-
         };
-
     }
-
 
     /*
      * Allows values such as:
@@ -2313,49 +1790,31 @@ function validateRoomNumber(
             room
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Room number contains invalid characters."
-
         };
-
     }
 
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   URL
-========================================================= */
-
+/* URL */
 function validateURL(
     value
 ) {
-
     try {
-
         const url =
             new URL(
                 value
             );
-
-
         if (
             ![
                 "http:",
@@ -2364,51 +1823,32 @@ function validateURL(
                 url.protocol
             )
         ) {
-
             throw new Error(
                 "Invalid protocol"
             );
-
         }
-
-
         return {
-
             valid:
                 true,
-
             message:
                 ""
-
         };
-
     } catch (
         error
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid URL."
-
         };
-
     }
-
 }
 
-
-/* =========================================================
-   CREDIT/DEBIT CARD
-========================================================= */
-
+/* CREDIT/DEBIT CARD */
 function validateCardNumber(
     value
 ) {
-
     const digits =
         String(
             value ||
@@ -2419,178 +1859,110 @@ function validateCardNumber(
                 ""
             );
 
-
     if (
         digits.length <
         13 ||
         digits.length >
         19
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Please enter a valid card number."
-
         };
-
     }
-
-
     /*
      * Luhn algorithm.
      */
-    let sum =
-        0;
-
-
-    let shouldDouble =
-        false;
-
-
+    let sum = 0;
+    let shouldDouble = false;
     for (
         let i =
             digits.length - 1;
         i >= 0;
         i--
     ) {
-
         let digit =
             Number(
                 digits[i]
             );
-
-
         if (
             shouldDouble
         ) {
-
             digit *= 2;
-
-
             if (
                 digit > 9
             ) {
-
                 digit -= 9;
-
             }
-
         }
-
-
         sum +=
             digit;
-
-
         shouldDouble =
             !shouldDouble;
-
     }
-
-
     if (
         sum % 10 !==
         0
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "Card number is invalid."
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   CVV
-========================================================= */
-
+/* CVV */
 function validateCVV(
     value
 ) {
-
     const cvv =
         String(
             value ||
             ""
         )
             .trim();
-
-
     if (
         !/^\d{3,4}$/.test(
             cvv
         )
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 "CVV must contain 3 or 4 digits."
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
-
-/* =========================================================
-   CARD EXPIRY
-========================================================= */
-
+/* CARD EXPIRY */
 function validateCardExpiry(
     value
 ) {
-
     const input =
         String(
             value ||
-            ""
+         ""
         )
             .trim();
-
-
     let month;
     let year;
-
-
     /*
      * Supports:
      * MM/YY
@@ -2601,16 +1973,11 @@ function validateCardExpiry(
         input.match(
             /^(\d{1,2})\/(\d{2}|\d{4})$/
         );
-
-
     if (match) {
-
         month =
             Number(
                 match[1]
             );
-
-
         year =
             Number(
                 match[2]
@@ -2718,149 +2085,99 @@ function validateCardExpiry(
 }
 
 
-/* =========================================================
-   GENERIC FIELD VALIDATION
-========================================================= */
-
+/* GENERIC FIELD VALIDATION */
 function validateGenericField(
     field,
     value
 ) {
-
     const text =
         String(
             value ||
             ""
         )
             .trim();
-
-
     const minLength =
         field.dataset.minLength
             ? Number(
                 field.dataset.minLength
             )
             : null;
-
-
     const maxLength =
         field.dataset.maxLength
             ? Number(
                 field.dataset.maxLength
             )
             : null;
-
-
     if (
         minLength !== null &&
         text.length <
         minLength
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `This field must contain at least ${minLength} characters.`
-
         };
-
     }
-
-
     if (
         maxLength !== null &&
         text.length >
         maxLength
     ) {
-
         return {
-
             valid:
                 false,
-
             message:
                 `This field cannot exceed ${maxLength} characters.`
-
         };
-
     }
-
-
     return {
-
         valid:
             true,
-
         message:
             ""
-
     };
-
 }
 
 
-/* =========================================================
-   FIELD INPUT EVENTS
-========================================================= */
-
+/* FIELD INPUT EVENTS */
 function handleFieldBlur(
     event
 ) {
-
     const field =
         event.target;
-
-
     if (
         !isFormField(
             field
         )
     ) {
-
         return;
-
     }
-
-
     const form =
         field.form;
-
-
     if (!form) {
         return;
     }
-
-
     validateField(
         field,
         form,
         true
     );
-
 }
-
 
 function handleFieldInput(
     event
 ) {
-
     const field =
         event.target;
-
-
     if (
         !isFormField(
             field
         )
     ) {
-
         return;
-
     }
-
 
     /*
      * Remove stale errors while the user is correcting
@@ -2871,15 +2188,12 @@ function handleFieldInput(
             VALIDATION_CONFIG.classes.invalid
         )
     ) {
-
         validateField(
             field,
             field.form,
             true
         );
-
     }
-
 
     /*
      * Live password confirmation.
@@ -2890,7 +2204,6 @@ function handleFieldInput(
         field.id ===
             "password"
     ) {
-
         const confirm =
             getField(
                 field.form,
@@ -2899,8 +2212,6 @@ function handleFieldInput(
                     "password_confirmation"
                 ]
             );
-
-
         if (confirm) {
 
             validateField(
@@ -2908,112 +2219,76 @@ function handleFieldInput(
                 field.form,
                 true
             );
-
         }
-
     }
-
 }
 
-
-/* =========================================================
-   FIELD UI
-========================================================= */
+/* FIELD UI */
 
 function setFieldValidationState(
     field,
     result
 ) {
-
     if (!field) {
         return;
     }
-
-
     const wrapper =
         getFieldWrapper(
             field
         );
-
-
     const errorElement =
         getErrorElement(
             field,
             wrapper
         );
-
-
     field.classList.remove(
         VALIDATION_CONFIG.classes.invalid,
         VALIDATION_CONFIG.classes.valid
     );
-
-
     if (
         result.valid
     ) {
-
         field.classList.add(
             VALIDATION_CONFIG.classes.valid
         );
-
-
         field.setAttribute(
             "aria-invalid",
             "false"
         );
-
-
         if (
             errorElement
         ) {
-
             errorElement.textContent =
                 "";
-
-
             errorElement.hidden =
                 true;
-
         }
-
         return;
-
     }
-
 
     field.classList.add(
         VALIDATION_CONFIG.classes.invalid
     );
-
 
     field.setAttribute(
         "aria-invalid",
         "true"
     );
 
-
     if (
         errorElement
     ) {
-
         errorElement.textContent =
             result.message ||
             "Invalid value.";
-
-
         errorElement.hidden =
             false;
-
     }
-
 }
-
 
 function getFieldWrapper(
     field
 ) {
-
     return (
         field.closest(
             ".form-group"
@@ -3023,20 +2298,14 @@ function getFieldWrapper(
         ) ||
         field.parentElement
     );
-
 }
-
-
 function getErrorElement(
     field,
     wrapper
 ) {
-
     if (!wrapper) {
         return null;
     }
-
-
     let error =
         wrapper.querySelector(
             `.field-error-message[data-for="${CSS.escape(
@@ -3045,306 +2314,196 @@ function getErrorElement(
                 ""
             )}"]`
         );
-
-
     if (!error) {
-
         error =
             wrapper.querySelector(
                 VALIDATION_CONFIG.selectors.error
             );
-
     }
-
-
     /*
      * Automatically create an error container
      * when the form does not provide one.
      */
     if (!error) {
-
         error =
             document.createElement(
                 "small"
             );
-
-
         error.className =
             "field-error-message";
-
-
         error.hidden =
             true;
-
-
         error.setAttribute(
             "role",
             "alert"
         );
-
-
         wrapper.appendChild(
             error
         );
-
     }
-
-
     return error;
-
 }
 
-
-/* =========================================================
-   ERROR SUMMARY
-========================================================= */
-
+/* ERROR SUMMARY */
 function showFormErrorSummary(
     form,
     errors
 ) {
-
     if (!form) {
         return;
     }
-
-
     const existing =
         form.querySelector(
             ".validation-error-summary"
         );
-
-
     if (existing) {
-
         existing.remove();
-
     }
-
-
     const keys =
         Object.keys(
             errors
         );
-
-
     if (!keys.length) {
         return;
     }
-
-
     const summary =
         document.createElement(
             "div"
         );
-
-
     summary.className =
         "validation-error-summary";
-
-
     summary.setAttribute(
         "role",
         "alert"
     );
-
-
     const title =
         document.createElement(
             "strong"
         );
-
-
     title.textContent =
         "Please correct the following:";
-
-
     summary.appendChild(
         title
     );
-
-
     const list =
         document.createElement(
             "ul"
         );
-
-
     keys.forEach(
         key => {
-
             const item =
                 document.createElement(
                     "li"
                 );
-
-
             item.textContent =
                 errors[key];
-
-
             list.appendChild(
                 item
             );
-
         }
     );
-
-
     summary.appendChild(
         list
     );
-
-
     form.prepend(
         summary
     );
-
 }
-
 
 function focusFirstInvalidField(
     form
 ) {
-
     const field =
         form.querySelector(
             ".is-invalid"
         );
-
-
     if (!field) {
         return;
     }
-
-
     field.focus(
         {
             preventScroll:
                 false
         }
     );
-
 }
 
-
-/* =========================================================
-   FIELD HELPERS
-========================================================= */
-
+/* FIELD HELPERS */
 function getFieldName(
     field
 ) {
-
     return (
         field.name ||
         field.id ||
         ""
     );
-
 }
-
-
 function getFieldValue(
     field
 ) {
-
     if (
         field.type ===
         "checkbox"
     ) {
-
         return field.checked
             ? field.value ||
               true
             : "";
-
     }
-
-
     if (
         field.type ===
         "radio"
     ) {
-
         if (!field.form) {
             return field.checked
                 ? field.value
                 : "";
         }
-
-
         const selected =
             field.form.querySelector(
                 `input[name="${CSS.escape(
                     field.name
                 )}"]:checked`
             );
-
-
         return selected?.value ||
             "";
-
     }
-
-
     return String(
         field.value ??
         ""
     )
         .trim();
-
 }
-
-
 function getField(
     form,
     names
 ) {
-
     if (
         !form ||
         !Array.isArray(names)
     ) {
-
         return null;
-
     }
-
-
     for (
         const name of names
     ) {
-
         const field =
             form.querySelector(
                 `[name="${CSS.escape(name)}"], #${CSS.escape(name)}`
             );
-
-
         if (field) {
-
             return field;
-
         }
-
     }
-
-
     return null;
-
 }
-
 
 function isFormField(
     element
 ) {
-
     if (!element) {
         return false;
     }
-
-
     return [
         "INPUT",
         "SELECT",
@@ -3352,14 +2511,10 @@ function isFormField(
     ].includes(
         element.tagName
     );
-
 }
-
-
 function isEmpty(
     value
 ) {
-
     return (
         value === null ||
         value === undefined ||
@@ -3367,14 +2522,10 @@ function isEmpty(
             .trim()
             .length === 0
     );
-
 }
-
-
 function normalize(
     value
 ) {
-
     return String(
         value ||
         ""
@@ -3385,14 +2536,10 @@ function normalize(
             /[_-]+/g,
             " "
         );
-
 }
-
-
 function startOfDay(
     date
 ) {
-
     return new Date(
         date.getFullYear(),
         date.getMonth(),
@@ -3400,34 +2547,23 @@ function startOfDay(
     );
 
 }
-
-
 function getRequiredMessage(
     field
 ) {
-
     const label =
         field.dataset.label ||
         getReadableFieldName(
             field
         );
-
-
     return `${label} is required.`;
-
 }
-
-
 function getReadableFieldName(
     field
 ) {
-
     const raw =
         field.name ||
         field.id ||
         "This field";
-
-
     return raw
         .replace(
             /[_-]+/g,
@@ -3438,14 +2574,9 @@ function getReadableFieldName(
             char =>
                 char.toUpperCase()
         );
-
 }
 
-
-/* =========================================================
-   PASSWORD MATCH VALIDATION
-========================================================= */
-
+/* PASSWORD MATCH VALIDATION*/
 function passwordsMatch(
     passwordField,
     confirmField
@@ -3455,12 +2586,8 @@ function passwordsMatch(
         !passwordField ||
         !confirmField
     ) {
-
         return true;
-
     }
-
-
     return (
         getFieldValue(
             passwordField
@@ -3469,135 +2596,75 @@ function passwordsMatch(
             confirmField
         )
     );
-
 }
 
-
-/* =========================================================
-   PUBLIC API
-========================================================= */
-
+/* PUBLIC API */
 window.HotelValidation = {
-
     /*
      * Core API.
      */
-
     initialize:
         initializeValidation,
-
-
     registerForm:
         registerForm,
-
-
     validateForm:
         validateForm,
-
-
     validateField:
         validateField,
-
-
     /*
      * Authentication.
      */
 
     validateLogin:
         validateLoginForm,
-
-
     validateRegister:
         validateRegisterForm,
-
-
     validateForgotPassword:
         validateForgotPasswordForm,
-
-
     /*
      * Hotel modules.
      */
 
     validateGuest:
         validateGuestForm,
-
-
     validateRoom:
         validateRoomForm,
-
-
     validateBooking:
         validateBookingForm,
-
-
     validatePayment:
         validatePaymentForm,
-
-
     validateStaff:
         validateStaffForm,
-
-
     /*
      * Individual validators.
      */
-
     email:
         validateEmail,
-
-
     password:
         validatePassword,
-
-
     name:
         validateName,
-
-
     phone:
         validatePhone,
-
-
     date:
         validateDate,
-
-
     number:
         validateNumber,
-
-
     roomNumber:
         validateRoomNumber,
-
-
     cardNumber:
         validateCardNumber,
-
-
     cvv:
         validateCVV,
-
-
     cardExpiry:
         validateCardExpiry,
-
-
     url:
         validateURL,
-
-
     passwordsMatch
 };
 
-
-/* =========================================================
-   OPTIONAL GLOBAL ALIASES
-========================================================= */
-
+/* OPTIONAL GLOBAL ALIASES */
 window.validateForm =
     validateForm;
-
-
 window.validateField =
     validateField;
